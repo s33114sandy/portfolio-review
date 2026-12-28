@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>總經與產業趨勢・期末口試精要簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #05080f;
+      --bg-canvas: #0a101d;
+      --bg-surface: #111a2e;
+      --bg-surface-2: #17233c;
+      --border: rgba(244, 241, 234, 0.09);
+      --border-strong: rgba(230, 179, 90, 0.35);
+      --ink: #f4f1ea;
+      --ink-muted: #98a6bf;
+      --ink-dim: #5e6d88;
+      --gold: #e6b35a;
+      --gold-soft: rgba(230, 179, 90, 0.14);
+      --teal: #3dd2c6;
+      --teal-soft: rgba(61, 210, 198, 0.14);
+      --coral: #f0645b;
+      --coral-soft: rgba(240, 100, 91, 0.15);
+      --blue: #5c9eff;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-num: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Space Grotesk", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-void);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* 1920x1080 Fixed Stage scaled proportionally */
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      flex-shrink: 0;
+      background: var(--bg-canvas);
+      overflow: hidden;
+      transform-origin: center center;
+      box-shadow: 0 40px 140px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+
+    /* Atmospheric unified backdrop */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 950px 680px at 88% 12%, rgba(230, 179, 90, 0.08), transparent 65%),
+        radial-gradient(ellipse 900px 640px at 10% 92%, rgba(61, 210, 198, 0.07), transparent 65%),
+        linear-gradient(160deg, #0c1425 0%, #090f1b 55%, #070c16 100%);
+    }
+
+    .stage-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(244, 241, 234, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 241, 234, 0.024) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(circle at 50% 48%, black 35%, transparent 92%);
+    }
+
+    /* Progress bar along bottom edge */
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Persistent minimalist footer */
+    .deck-footer {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 30px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .footer-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+
+    .footer-chapter::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .footer-page {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .footer-page .current {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    /* Individual Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 60px 88px 86px 88px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.48s;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .slide.prev-out {
+      transform: translateX(-36px);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Unified Header System */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-shrink: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-muted);
+    }
+
+    .badge.gold {
+      color: var(--gold);
+      border-color: rgba(230, 179, 90, 0.38);
+      background: var(--gold-soft);
+    }
+
+    .badge.teal {
+      color: var(--teal);
+      border-color: rgba(61, 210, 198, 0.38);
+      background: var(--teal-soft);
+    }
+
+    .badge.coral {
+      color: var(--coral);
+      border-color: rgba(240, 100, 91, 0.42);
+      background: var(--coral-soft);
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .slide-title {
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .title-divider {
+      width: 3px;
+      height: 62px;
+      background: linear-gradient(180deg, var(--gold), rgba(230, 179, 90, 0.15));
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .slide-takeaway {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: #d9e0ec;
+      max-width: 1320px;
+    }
+
+    .slide-takeaway strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slide-takeaway .hl-teal {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .slide-takeaway .hl-coral {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    /* Slide Body Area */
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Interactive surfaces & controls */
+    .interactive, button, input[type="range"] {
+      cursor: pointer;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(23, 35, 60, 0.72), rgba(14, 22, 39, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      gap: 10px;
+      background: rgba(8, 13, 24, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+    }
+
+    .btn-tab {
+      font-family: var(--font-sans);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 24px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-tab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-tab.active {
+      color: #0b111e;
+      background: var(--gold);
+      box-shadow: 0 6px 20px rgba(230, 179, 90, 0.28);
+    }
+
+    .btn-tab.teal.active {
+      background: var(--teal);
+      box-shadow: 0 6px 20px rgba(61, 210, 198, 0.28);
+    }
+
+    .btn-tab.coral.active {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(240, 100, 91, 0.3);
+    }
+
+    /* Styled Range Sliders */
+    input[type="range"].deck-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    input[type="range"].deck-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 4px solid #0c1425;
+      box-shadow: 0 0 0 2px rgba(230, 179, 90, 0.5), 0 6px 18px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].deck-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].deck-slider.teal::-webkit-slider-thumb {
+      background: var(--teal);
+      box-shadow: 0 0 0 2px rgba(61, 210, 198, 0.5), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    input[type="range"].deck-slider.coral::-webkit-slider-thumb {
+      background: var(--coral);
+      box-shadow: 0 0 0 2px rgba(240, 100, 91, 0.5), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Entrance Animations when slide is active */
+    .slide .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .reveal { opacity: 1; transform: translateY(0); }
+    .slide.active .reveal.d1 { transition-delay: 0.08s; }
+    .slide.active .reveal.d2 { transition-delay: 0.16s; }
+    .slide.active .reveal.d3 { transition-delay: 0.24s; }
+    .slide.active .reveal.d4 { transition-delay: 0.32s; }
+
+    /* Ambient Kinetic Keyframes */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinSlowRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes barCascade {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(18px); opacity: 1; }
+    }
+    @keyframes slidePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 179, 90, 0.35); }
+      50% { box-shadow: 0 0 0 18px rgba(230, 179, 90, 0); }
+    }
+    @keyframes pressLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(24px); }
+    }
+    @keyframes pressRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-24px); }
+    }
+
+    /* Slide-specific helpers */
+    .cover-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+      height: 100%;
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .cover-kicker .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: slidePulse 2.4s infinite;
+    }
+
+    .cover-title {
+      font-size: 118px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+
+    .cover-title span {
+      background: linear-gradient(120deg, var(--gold) 15%, #fff2d4 52%, var(--teal) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cover-sub {
+      font-size: 29px;
+      line-height: 1.6;
+      color: #c9d3e6;
+      max-width: 820px;
+      margin-bottom: 46px;
+    }
+
+    .chapter-jump-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(23, 35, 60, 0.7);
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--gold);
+      background: rgba(230, 179, 90, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .jump-pill .num {
+      color: var(--gold);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .cover-hint {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 17px;
+      color: var(--ink-dim);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .orbit-hero {
+      position: relative;
+      width: 620px;
+      height: 620px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .orbit-year {
+      font-family: var(--font-num);
+      font-size: 132px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--ink);
+      letter-spacing: -0.04em;
+    }
+
+    .orbit-month {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      margin-top: 12px;
+    }
+
+    .orbit-note {
+      font-size: 19px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Slide 02 Gauges */
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      flex: 1;
+    }
+
+    .gauge-card {
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gauge-card.danger {
+      border-color: rgba(240, 100, 91, 0.55);
+      box-shadow: inset 0 1px 0 rgba(240, 100, 91, 0.2), 0 24px 60px rgba(240, 100, 91, 0.12);
+    }
+
+    .status-banner {
+      margin-top: 26px;
+      padding: 24px 36px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: rgba(17, 26, 46, 0.85);
+      transition: all 0.35s ease;
+    }
+
+    /* Slide 04 Waterfall */
+    .chart-shell {
+      flex: 1;
+      padding: 34px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Slide 05 Squeeze Kinetic */
+    .squeeze-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: center;
+      gap: 32px;
+      position: relative;
+    }
+
+    .squeeze-wing {
+      padding: 40px 36px;
+      border-radius: 26px;
+      text-align: center;
+      border: 1px solid rgba(240, 100, 91, 0.3);
+      background: linear-gradient(135deg, rgba(240, 100, 91, 0.1), rgba(17, 26, 46, 0.85));
+    }
+
+    .squeeze-wing.left { animation: pressLeft 3.4s ease-in-out infinite; }
+    .squeeze-wing.right { animation: pressRight 3.4s ease-in-out infinite; }
+
+    .mega-core {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 540px;
+    }
+
+    /* Slide 09 Equation */
+    .eq-board {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 36px 40px;
+    }
+
+    .eq-term {
+      text-align: center;
+      min-width: 240px;
+    }
+
+    .eq-symbol {
+      font-family: var(--font-num);
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--ink-dim);
+    }
+
+    .eq-val {
+      font-family: var(--font-num);
+      font-size: 112px;
+      font-weight: 700;
+      line-height: 1;
+      transition: color 0.3s ease;
+    }
+
+    .eq-label {
+      font-size: 21px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(9, 14, 26, 0.96);
+      border: 1px solid rgba(230, 179, 90, 0.45);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.5;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      max-width: 340px;
+    }
+
+    /* Slide 13 Split Dramatic */
+    .foam-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 6px 1fr;
+      gap: 0;
+      align-items: stretch;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .foam-half {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      text-align: center;
+    }
+
+    .foam-half.left {
+      background: radial-gradient(circle at 50% 45%, rgba(61, 210, 198, 0.18), rgba(10, 18, 32, 0.92) 70%);
+    }
+
+    .foam-half.right {
+      background: radial-gradient(circle at 50% 45%, rgba(240, 100, 91, 0.2), rgba(14, 15, 29, 0.94) 70%);
+    }
+
+    .foam-divider {
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Slide 15 Brake Arms */
+    .brake-arm {
+      position: absolute;
+      width: 350px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(17, 26, 46, 0.9);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+    }
+
+    .brake-arm:hover, .brake-arm.active {
+      border-color: var(--coral);
+      background: rgba(240, 100, 91, 0.14);
+      transform: scale(1.04);
+      box-shadow: 0 18px 40px rgba(240, 100, 91, 0.16);
+    }
+
+    /* Slide 17 Giant 90% */
+    .hero-90-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    /* Slide 21 Stamp */
+    .wrong-stamp {
+      display: inline-block;
+      padding: 14px 36px;
+      border: 5px solid var(--coral);
+      border-radius: 14px;
+      color: var(--coral);
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      transform: rotate(-7deg);
+      background: rgba(240, 100, 91, 0.08);
+      box-shadow: 0 0 40px rgba(240, 100, 91, 0.2);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .waterfall-bars {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 0 40px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .wf-col {
+      flex: 1;
+      border-radius: 12px 12px 0 0;
+      background: linear-gradient(180deg, var(--coral), rgba(240, 100, 91, 0.05));
+      animation: barCascade 3.2s ease-in-out infinite;
+    }
+
+    /* Slide 22 Timer */
+    .oral-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 34px;
+      flex: 1;
+    }
+
+    .formula-step {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 26px 32px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(17, 26, 46, 0.78);
+    }
+
+    .step-num {
+      font-family: var(--font-num);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(230, 179, 90, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Subtle nav buttons in bottom corners only on hover edge? Keep super clean: no clutter! */
+    .clickable-node {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .clickable-node:hover {
+      filter: brightness(1.18);
+    }
+
+    .cycle-bar-row {
+      display: grid;
+      grid-template-columns: 310px 1fr 120px;
+      align-items: center;
+      gap: 28px;
+      padding: 20px 26px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .cycle-bar-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+    .cycle-bar-row.selected {
+      background: rgba(230, 179, 90, 0.1);
+      border-color: rgba(230, 179, 90, 0.45);
+    }
+    .cycle-track {
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      position: relative;
+    }
+    .cycle-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #09101d;
+    }
+    .cycle-ai-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #e6b35a,
+        #e6b35a 18px,
+        #f2cc80 18px,
+        #f2cc80 34px
+      );
+    }
+
+    .pill-mini {
+      display: inline-flex;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-muted);
+    }
+
+    .toggle-chip {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+    .toggle-chip.active {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #ffaaa4;
+    }
+    .toggle-chip.active-teal {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .toggle-chip.active-gold {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="stage-bg"></div>
+    <div class="stage-grid"></div>
+
+    <!-- ============ SLIDE 01 : 破題 ============ -->
+    <section class="slide active" data-chapter="序幕・口試時空座標" data-page="1">
+      <div class="cover-wrap">
+        <div>
+          <div class="cover-kicker reveal">
+            <span class="dot"></span>
+            <span>張真卿老師三堂課精華・11/22・11/29・12/13</span>
+          </div>
+          <h1 class="cover-title reveal d1">
+            破題<span><br />期末口試</span>
+          </h1>
+          <p class="cover-sub reveal d2">
+            正值美國 2026 年 12 月升息、民主黨政治交接與 AI 估值修正邁入 Q1 末落地期，將老師點名必考的 <strong style="color:var(--gold)">20 道核心題目</strong>濃縮成 22 頁一頁一重點的決戰藍圖。
+          </p>
+          <div class="chapter-jump-row reveal d3 interactive">
+            <button class="jump-pill" data-goto="1"><span class="num">01</span>關鍵總經與貨幣</button>
+            <button class="jump-pill" data-goto="6"><span class="num">02</span>長線循環與評價</button>
+            <button class="jump-pill" data-goto="11"><span class="num">03</span>AI 與輝達轉折</button>
+            <button class="jump-pill" data-goto="19"><span class="num">04</span>金融商品與機制</button>
+          </div>
+          <div class="cover-hint reveal d4">
+            <span>操作</span>
+            <span class="kbd">Space</span> / <span class="kbd">→</span> / <span class="kbd">滑鼠左鍵</span> 下一頁
+            <span class="kbd">←</span> 上一頁
+            <span style="color:var(--teal)">• 點擊圖表與按鈕僅互動不換頁</span>
+          </div>
+        </div>
+        <div class="orbit-hero reveal d2">
+          <svg viewBox="0 0 620 620" style="position:absolute;inset:0;width:100%;height:100%;">
+            <defs>
+              <linearGradient id="ringGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e6b35a" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#3dd2c6" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+            <g style="transform-origin:310px 310px;animation:spinSlow 42s linear infinite;">
+              <circle cx="310" cy="310" r="285" fill="none" stroke="url(#ringGrad1)" stroke-width="1.5" stroke-dasharray="10 14" />
+              <circle cx="310" cy="25" r="7" fill="#e6b35a" />
+            </g>
+            <g style="transform-origin:310px 310px;animation:spinSlowRev 30s linear infinite;">
+              <circle cx="310" cy="310" r="228" fill="none" stroke="rgba(61,210,198,0.28)" stroke-width="1.5" />
+              <circle cx="538" cy="310" r="6" fill="#3dd2c6" />
+              <circle cx="82" cy="310" r="5" fill="#f0645b" />
+            </g>
+            <circle cx="310" cy="310" r="172" fill="rgba(17,26,46,0.72)" stroke="rgba(230,179,90,0.32)" stroke-width="2" />
+          </svg>
+          <div class="orbit-center">
+            <div class="orbit-year">2027</div>
+            <div class="orbit-month">JAN・FIRST WEEK</div>
+            <div class="orbit-note">期末口試決戰座標</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 02 : 臨界 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="一・關鍵總經與貨幣指標" data-page="2">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q01・必考指標</span>
+          <span class="badge teal">互動模擬器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">臨界</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">全球總經與通膨有<strong>三大紅線數字</strong>，一旦同時越界，借貸成本暴增將引爆金融市場劇烈震盪。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;" class="interactive">
+          <div class="tab-group">
+            <button class="btn-tab teal" onclick="setMacroPreset(1.8, 78, 4.1, false, this)">安全區間</button>
+            <button class="btn-tab active" onclick="setMacroPreset(2.4, 105, 4.6, true, this)">通膨警戒</button>
+            <button class="btn-tab coral" onclick="setMacroPreset(3.1, 118, 5.25, true, this)">三項全破</button>
+          </div>
+        </div>
+        <div class="gauge-grid interactive">
+          <!-- CPI -->
+          <div class="panel gauge-card" id="card-cpi">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:24px;font-weight:700;">CPI 消費者物價指數</span>
+                <span class="badge gold">臨界 &gt; 2%</span>
+              </div>
+              <svg viewBox="0 0 360 190" style="width:100%;margin-top:16px;">
+                <path d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22" stroke-linecap="round" />
+                <path id="arc-cpi" d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="#e6b35a" stroke-width="22" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="220" style="transition:stroke-dashoffset 0.35s, stroke 0.35s;" />
+                <text id="val-cpi" x="180" y="146" text-anchor="middle" fill="#f4f1ea" font-family="Space Grotesk" font-size="60" font-weight="700">2.4%</text>
+                <text id="tag-cpi" x="180" y="180" text-anchor="middle" fill="#f0645b" font-family="Noto Sans TC" font-size="18" font-weight="700">超過 2%・通膨疑慮升溫</text>
+              </svg>
+            </div>
+            <div>
+              <input id="sl-cpi" type="range" class="deck-slider" min="0.5" max="4.5" step="0.1" value="2.4" oninput="updateMacro()" />
+              <div style="display:flex;justify-content:space-between;font-size:15px;color:var(--ink-dim);margin-top:8px;" class="num">
+                <span>0.5%</span><span style="color:var(--gold)">紅線 2.0%</span><span>4.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brent Oil -->
+          <div class="panel gauge-card" id="card-oil">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:24px;font-weight:700;">布蘭特原油（美元/桶）</span>
+                <span class="badge gold">臨界 &gt; $100</span>
+              </div>
+              <svg viewBox="0 0 360 190" style="width:100%;margin-top:16px;">
+                <path d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22" stroke-linecap="round" />
+                <path id="arc-oil" d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="#e6b35a" stroke-width="22" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="190" style="transition:stroke-dashoffset 0.35s, stroke 0.35s;" />
+                <text id="val-oil" x="180" y="146" text-anchor="middle" fill="#f4f1ea" font-family="Space Grotesk" font-size="60" font-weight="700">$105</text>
+                <text id="tag-oil" x="180" y="180" text-anchor="middle" fill="#f0645b" font-family="Noto Sans TC" font-size="18" font-weight="700">破百且逾 2 個月・通膨壓力</text>
+              </svg>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span style="font-size:16px;color:var(--ink-muted);">維持時間</span>
+                <button id="oil-dur-btn" class="toggle-chip active" onclick="toggleOilDur()" style="padding:7px 14px;font-size:15px;">連續超過 2 個月：是</button>
+              </div>
+              <input id="sl-oil" type="range" class="deck-slider" min="60" max="140" step="1" value="105" oninput="updateMacro()" />
+              <div style="display:flex;justify-content:space-between;font-size:15px;color:var(--ink-dim);margin-top:8px;" class="num">
+                <span>$60</span><span style="color:var(--gold)">紅線 $100</span><span>$140</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- US 10Y Yield -->
+          <div class="panel gauge-card" id="card-yield">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:24px;font-weight:700;">美國 10 年期公債殖利率</span>
+                <span class="badge gold">臨界 5%</span>
+              </div>
+              <svg viewBox="0 0 360 190" style="width:100%;margin-top:16px;">
+                <path d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22" stroke-linecap="round" />
+                <path id="arc-yield" d="M 40 165 A 140 140 0 0 1 320 165" fill="none" stroke="#3dd2c6" stroke-width="22" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="220" style="transition:stroke-dashoffset 0.35s, stroke 0.35s;" />
+                <text id="val-yield" x="180" y="146" text-anchor="middle" fill="#f4f1ea" font-family="Space Grotesk" font-size="60" font-weight="700">4.60%</text>
+                <text id="tag-yield" x="180" y="180" text-anchor="middle" fill="#e6b35a" font-family="Noto Sans TC" font-size="18" font-weight="700">逼近 5%・密切留意</text>
+              </svg>
+            </div>
+            <div>
+              <input id="sl-yield" type="range" class="deck-slider coral" min="2.5" max="6.5" step="0.05" value="4.6" oninput="updateMacro()" />
+              <div style="display:flex;justify-content:space-between;font-size:15px;color:var(--ink-dim);margin-top:8px;" class="num">
+                <span>2.5%</span><span style="color:var(--coral)">紅線 5.0%</span><span>6.5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="macro-banner">
+          <div style="display:flex;align-items:center;gap:18px;">
+            <span id="macro-dot" style="width:16px;height:16px;border-radius:50%;background:var(--gold);display:inline-block;"></span>
+            <span id="macro-title" style="font-size:26px;font-weight:700;color:var(--gold);">通膨警戒區（2 / 3 項越線）</span>
+          </div>
+          <span id="macro-desc" style="font-size:22px;color:var(--ink-muted);">物價與油價同時施壓，需嚴防美債殖利率長期站上 5% 引發估值修正。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 03 : 交叉 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="一・關鍵總經與貨幣指標" data-page="3">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q02・貨幣供給</span>
+          <span class="badge teal">互動圖表</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">交叉</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2026 年台灣貨幣指標由年初<strong>黃金交叉</strong>反轉為下半年<span class="hl-coral">死亡交叉</span>，精準刻畫資金進出股市的兩極轉折。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:28px;align-items:center;font-size:19px;">
+              <span style="display:inline-flex;align-items:center;gap:10px;"><i style="width:28px;height:4px;background:var(--gold);display:inline-block;border-radius:2px;"></i>M1B 年增率（活存・高流動性）</span>
+              <span style="display:inline-flex;align-items:center;gap:10px;"><i style="width:28px;height:4px;background:var(--teal);display:inline-block;border-radius:2px;"></i>M2 年增率（總貨幣＝M1B＋定存）</span>
+            </div>
+            <div class="tab-group" id="cross-tabs">
+              <button class="btn-tab active" onclick="focusCross('all', this)">全年總覽</button>
+              <button class="btn-tab" onclick="focusCross('gold', this)">2026/01 黃金交叉</button>
+              <button class="btn-tab coral" onclick="focusCross('death', this)">下半年 死亡交叉</button>
+            </div>
+          </div>
+
+          <svg id="svg-m1b" viewBox="0 0 1600 410" style="width:100%;height:410px;margin:10px 0;">
+            <defs>
+              <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e6b35a" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#e6b35a" stop-opacity="0.01" />
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="90" y1="70" x2="1540" y2="70" />
+              <line x1="90" y1="150" x2="1540" y2="150" />
+              <line x1="90" y1="230" x2="1540" y2="230" />
+              <line x1="90" y1="310" x2="1540" y2="310" />
+            </g>
+            <!-- Concept region label -->
+            <text x="1535" y="42" text-anchor="end" fill="#5e6d88" font-size="16" font-family="Noto Sans TC">示意曲線（依課堂描述趨勢繪製）</text>
+
+            <!-- Golden highlight region -->
+            <rect id="zone-gold" x="260" y="55" width="760" height="275" rx="16" fill="rgba(230,179,90,0.07)" stroke="rgba(230,179,90,0.22)" stroke-dasharray="6 6" style="transition:opacity 0.35s;" />
+            <!-- Death highlight region -->
+            <rect id="zone-death" x="1040" y="55" width="490" height="275" rx="16" fill="rgba(240,100,91,0.08)" stroke="rgba(240,100,91,0.28)" stroke-dasharray="6 6" style="transition:opacity 0.35s;" />
+
+            <!-- M2 Teal steady line -->
+            <path d="M 100 218 C 300 212, 520 206, 780 204 C 1060 202, 1300 198, 1520 194" fill="none" stroke="#3dd2c6" stroke-width="5" stroke-linecap="round" />
+
+            <!-- M1B Gold curve (starts below M2, crosses up in Jan, peaks H1, drops below H2) -->
+            <path d="M 100 268 C 200 250, 250 225, 310 198 C 440 135, 620 82, 770 96 C 900 108, 980 165, 1085 208 C 1220 260, 1360 288, 1520 302" fill="none" stroke="#e6b35a" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Golden Cross Dot -->
+            <g class="clickable-node" onclick="focusCross('gold', document.querySelectorAll('#cross-tabs button')[1])"
+               onmouseenter="showTip(event, '<b>2026 年 1 月・黃金交叉</b><br/>M1B 突破 M2，代表定存（CD）解約流向活存投入股市，推動上半年大漲兩萬點。')" onmouseleave="hideTip()">
+              <circle cx="290" cy="212" r="24" fill="rgba(230,179,90,0.2)" />
+              <circle cx="290" cy="212" r="10" fill="#e6b35a" stroke="#0a101d" stroke-width="3" />
+              <text x="290" y="168" text-anchor="middle" fill="#e6b35a" font-size="22" font-weight="700">黃金交叉</text>
+              <text x="290" y="140" text-anchor="middle" fill="#98a6bf" font-size="16">2026 / 01</text>
+            </g>
+
+            <!-- H1 peak annotation -->
+            <g onmouseenter="showTip(event, '<b>上半年多頭行情</b><br/>活存動能充沛，台股上半年大漲兩萬點。')" onmouseleave="hideTip()">
+              <circle cx="740" cy="96" r="8" fill="#e6b35a" />
+              <text x="740" y="76" text-anchor="middle" fill="#f4f1ea" font-size="20" font-weight="700">上半年大漲 20,000 點</text>
+            </g>
+
+            <!-- Death Cross Dot -->
+            <g class="clickable-node" onclick="focusCross('death', document.querySelectorAll('#cross-tabs button')[2])" onmouseenter="showTip(event, '<b>下半年重挫後・死亡交叉</b><br/>M1B 跌破 M2，資金回流定存，或投資人股票套牢在高點導致活存餘額縮水。')" onmouseleave="hideTip()">
+              <circle cx="1072" cy="202" r="24" fill="rgba(240,100,91,0.24)" />
+              <circle cx="1072" cy="202" r="10" fill="#f0645b" stroke="#0a101d" stroke-width="3" />
+              <text x="1072" y="158" text-anchor="middle" fill="#f0645b" font-size="22" font-weight="700">死亡交叉</text>
+              <text x="1072" y="130" text-anchor="middle" fill="#98a6bf" font-size="16">2026 下半年</text>
+            </g>
+
+            <!-- X axis labels -->
+            <g fill="#7c8ca8" font-size="18" font-family="Space Grotesk" text-anchor="middle">
+              <text x="120" y="365">2025 Q4</text>
+              <text x="310" y="365">2026/01</text>
+              <text x="580" y="365">2026 Q2</text>
+              <text x="860" y="365">2026 Q3</text>
+              <text x="1150" y="365">2026/10</text>
+              <text x="1480" y="365">2026/12</text>
+            </g>
+          </svg>
+
+          <div id="cross-info" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:16px;border-top:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <span class="badge gold" style="font-size:18px;padding:10px 18px;">黃金交叉</span>
+              <span style="font-size:21px;color:#d6deec;">定存解約流向活存投入股市，上半年台股狂飆 <strong>20,000 點</strong>。</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;">
+              <span class="badge coral" style="font-size:18px;padding:10px 18px;">死亡交叉</span>
+              <span style="font-size:21px;color:#d6deec;">重挫後資金回流定存，或投資人股票套牢在高點、活存縮水。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 04 : 活水 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="一・關鍵總經與貨幣指標" data-page="4">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q03・資金先行指標</span>
+          <span class="badge teal">互動圖表</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">活水</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">證券劃撥存款餘額在 2026 年 10 月驟減 <span class="hl-coral">5,018 億元</span>，揭示交割帳戶裡「準備買未來」的買盤明顯退潮。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="display:grid;grid-template-columns:1.28fr 0.72fr;gap:48px;align-items:center;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+              <span style="font-size:22px;font-weight:700;color:var(--ink-muted);">台灣證券劃撥存款餘額變化（單位：兆元）</span>
+              <div class="tab-group">
+                <button class="btn-tab active" onclick="toggleCashView('drop', this)">水位驟降</button>
+                <button class="btn-tab teal" onclick="toggleCashView('meaning', this)">指標意義</button>
+              </div>
+            </div>
+            <svg viewBox="0 0 880 420" style="width:100%;height:420px;">
+              <!-- Base axis -->
+              <line x1="60" y1="360" x2="820" y2="360" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+              <!-- Reference lines -->
+              <line x1="60" y1="260" x2="820" y2="260" stroke="rgba(255,255,255,0.06)" stroke-dasharray="5 5" />
+              <line x1="60" y1="160" x2="820" y2="160" stroke="rgba(255,255,255,0.06)" stroke-dasharray="5 5" />
+              <line x1="60" y1="60" x2="820" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="5 5" />
+              <g fill="#6c7b96" font-size="16" font-family="Space Grotesk">
+                <text x="48" y="365" text-anchor="end">3.0</text>
+                <text x="48" y="265" text-anchor="end">3.6</text>
+                <text x="48" y="165" text-anchor="end">4.2</text>
+                <text x="48" y="65" text-anchor="end">4.8</text>
+              </g>
+              <!-- Bar 1: Prior ~4.60T (y = 360 - (4.6018-3.0)/1.8 * 300 = 93) -->
+              <g class="clickable-node" onmouseenter="showTip(event, '<b>2026 年 9 月（推算前值）</b><br/>約 4.60 兆元，交割戶仍有相對充裕的待進場資金。')" onmouseleave="hideTip()">
+                <rect x="130" y="93" width="160" height="267" rx="14" fill="url(#tealBarGrad)" />
+                <text x="210" y="75" text-anchor="middle" fill="#3dd2c6" font-family="Space Grotesk" font-size="32" font-weight="700">≈ 4.60 兆</text>
+                <text x="210" y="398" text-anchor="middle" fill="#98a6bf" font-size="20">前月水位</text>
+              </g>
+              <!-- Dashed connector -->
+              <line x1="290" y1="93" x2="365" y2="93" stroke="rgba(240,100,91,0.5)" stroke-width="2" stroke-dasharray="6 6" />
+              <!-- Waterfall drop bar: -0.5018T = 83.6px tall -->
+              <g class="clickable-node" onmouseenter="showTip(event, '<b>2026 年 10 月單月驟減</b><br/>一口氣減少 5,018 億元，資金撤出或套牢高檔。')" onmouseleave="hideTip()">
+                <rect x="365" y="93" width="160" height="84" rx="14" fill="#f0645b" />
+                <text x="445" y="143" text-anchor="middle" fill="#fff" font-family="Space Grotesk" font-size="27" font-weight="700">-5,018 億</text>
+                <text x="445" y="398" text-anchor="middle" fill="#f0645b" font-size="20" font-weight="700">2026/10 變動</text>
+              </g>
+              <line x1="525" y1="177" x2="600" y2="177" stroke="rgba(230,179,90,0.45)" stroke-width="2" stroke-dasharray="6 6" />
+              <!-- Bar 3: Oct 4.10T (y = 177, height = 183) -->
+              <g class="clickable-node" onmouseenter="showTip(event, '<b>2026 年 10 月結存</b><br/>降至 4.1 兆元，顯示後續買盤動能不足。')" onmouseleave="hideTip()">
+                <rect x="600" y="177" width="160" height="183" rx="14" fill="url(#goldBarGrad)" />
+                <text x="680" y="158" text-anchor="middle" fill="#e6b35a" font-family="Space Grotesk" font-size="36" font-weight="700">4.1 兆</text>
+                <text x="680" y="398" text-anchor="middle" fill="#e6b35a" font-size="20" font-weight="700">10 月餘額</text>
+              </g>
+              <defs>
+                <linearGradient id="tealBarGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3dd2c6" />
+                  <stop offset="100%" stop-color="rgba(61,210,198,0.22)" />
+                </linearGradient>
+                <linearGradient id="goldBarGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e6b35a" />
+                  <stop offset="100%" stop-color="rgba(230,179,90,0.2)" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div style="border-left:1px solid var(--border);padding-left:44px;display:flex;flex-direction:column;gap:28px;">
+            <div>
+              <div style="font-size:18px;color:var(--coral);font-weight:700;letter-spacing:0.1em;margin-bottom:8px;">2026 / 10 單月蒸發</div>
+              <div class="num" style="font-size:96px;font-weight:700;line-height:1;color:var(--coral);">-5,018<span style="font-size:38px;margin-left:8px;">億</span></div>
+            </div>
+            <div id="cash-note-box" style="padding:26px;border-radius:18px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:23px;line-height:1.65;color:#d6deec;">
+              這筆錢放在交割戶裡、<strong style="color:var(--gold)">「準備進場、還沒買進去」</strong>，是觀察台股後市能否延續買氣的關鍵溫度計。
+            </div>
+            <div style="display:flex;gap:14px;">
+              <span class="pill-mini" style="color:var(--teal);border-color:rgba(61,210,198,0.35);">定義：買未來</span>
+              <span class="pill-mini" style="color:var(--coral);border-color:rgba(240,100,91,0.35);">訊號：買盤動能不足</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 05 : 銀根 (Content Hero Kinetic) ============ -->
+    <section class="slide" data-chapter="一・關鍵總經與貨幣指標" data-page="5">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q04・流動性緊縮</span>
+          <span class="badge">視覺重點</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">銀根</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">股市套牢與台幣貶破 <span class="hl-coral">33 元</span>兩股力量夾擊，讓 2026 年底台灣銀行陷入<strong>「錢變少、錢變貴」</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="squeeze-stage">
+          <div class="squeeze-wing left reveal d1">
+            <div style="font-size:18px;color:var(--coral);font-weight:700;letter-spacing:0.12em;margin-bottom:14px;">壓力來源 01</div>
+            <div style="font-size:44px;font-weight:900;margin-bottom:16px;">借錢套牢</div>
+            <div style="font-size:23px;color:var(--ink-muted);line-height:1.6;">上半年過熱借錢買股<br />9～11 月套牢卡死資金</div>
+            <div style="font-size:52px;color:var(--coral);margin-top:20px;">⟶</div>
+          </div>
+
+          <div class="mega-core reveal d2">
+            <svg viewBox="0 0 540 540" style="position:absolute;inset:0;width:100%;height:100%;">
+              <circle cx="270" cy="270" r="240" fill="rgba(240,100,91,0.06)" stroke="rgba(240,100,91,0.32)" stroke-width="2" stroke-dasharray="12 10" style="transform-origin:270px 270px;animation:spinSlow 26s linear infinite;" />
+              <circle cx="270" cy="270" r="185" fill="rgba(17,26,46,0.9)" stroke="#e6b35a" stroke-width="3" />
+            </svg>
+            <div style="position:relative;z-index:2;text-align:center;">
+              <div style="font-size:21px;font-weight:600;letter-spacing:0.14em;color:var(--gold);margin-bottom:6px;">台幣貶破</div>
+              <div class="num" style="font-size:176px;font-weight:700;line-height:0.9;color:var(--ink);text-shadow:0 0 50px rgba(240,100,91,0.35);">33</div>
+              <div style="font-size:28px;font-weight:700;color:var(--coral);margin-top:14px;">企業周轉金 × 大額定存利率雙飆</div>
+            </div>
+          </div>
+
+          <div class="squeeze-wing right reveal d3">
+            <div style="font-size:18px;color:var(--coral);font-weight:700;letter-spacing:0.12em;margin-bottom:14px;">壓力來源 02</div>
+            <div style="font-size:44px;font-weight:900;margin-bottom:16px;">惜售美金</div>
+            <div style="font-size:23px;color:var(--ink-muted);line-height:1.6;">出口商留著美金不換匯<br />改向銀行借台幣周轉</div>
+            <div style="font-size:52px;color:var(--coral);margin-top:20px;">⟵</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 06 : 兩難 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="一・關鍵總經與貨幣指標" data-page="6">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q05・央行政策</span>
+          <span class="badge teal">互動模擬器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">兩難</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">Fed 2026 年 12 月升息抗通膨，迫使台灣央行在<strong>利率與匯率</strong>之間採取「溫和升息＋協調拋匯」的平衡解法。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:22px;color:var(--ink-muted);font-weight:600;">切換台灣央行應對劇本，觀察四項衝擊指標</span>
+            <div class="tab-group">
+              <button class="btn-tab coral" onclick="setPolicy('hike', this)">激進跟進升息</button>
+              <button class="btn-tab" onclick="setPolicy('hold', this)">放任台幣貶值</button>
+              <button class="btn-tab teal active" onclick="setPolicy('balance', this)">溫和升息＋拋匯守穩（解法）</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin:28px 0;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:14px;">
+                <span>輸入型通膨風險</span><span id="pol-v1" class="num" style="color:var(--teal);">低（30%）</span>
+              </div>
+              <div class="cycle-track" style="height:28px;"><div id="pol-b1" style="height:100%;width:30%;background:var(--teal);border-radius:999px;transition:all 0.45s cubic-bezier(0.22,1,0.36,1);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:14px;">
+                <span>企業資金成本壓力</span><span id="pol-v2" class="num" style="color:var(--gold);">溫和（42%）</span>
+              </div>
+              <div class="cycle-track" style="height:28px;"><div id="pol-b2" style="height:100%;width:42%;background:var(--gold);border-radius:999px;transition:all 0.45s cubic-bezier(0.22,1,0.36,1);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:14px;">
+                <span>民眾房貸負擔壓力</span><span id="pol-v3" class="num" style="color:var(--gold);">可控（45%）</span>
+              </div>
+              <div class="cycle-track" style="height:28px;"><div id="pol-b3" style="height:100%;width:45%;background:var(--gold);border-radius:999px;transition:all 0.45s cubic-bezier(0.22,1,0.36,1);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:14px;">
+                <span>匯率防線穩定度</span><span id="pol-v4" class="num" style="color:var(--teal);">穩健（85%）</span>
+              </div>
+              <div class="cycle-track" style="height:28px;"><div id="pol-b4" style="height:100%;width:85%;background:var(--teal);border-radius:999px;transition:all 0.45s cubic-bezier(0.22,1,0.36,1);"></div></div>
+            </div>
+          </div>
+
+          <div id="pol-summary" style="padding:26px 34px;border-radius:18px;border:1px solid rgba(61,210,198,0.35);background:rgba(61,210,198,0.09);font-size:24px;line-height:1.55;">
+            <strong style="color:var(--teal);">老師結論：</strong>一邊採取<strong>溫和升息</strong>縮小美台利差，一邊請銀行<strong>協調出口商拋售美金</strong>守匯率，兼顧通膨與景氣。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 07 : 循環 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="二・台股長線循環與股價評價" data-page="7">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q06・八大循環</span>
+          <span class="badge teal">互動時間軸</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">循環</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2023 年啟動的第八次循環由 <strong>AI</strong> 領軍，歷史證明產業大榮景至少會走 <strong>10 年以上</strong>，不會 3～4 年結束。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:19px;color:var(--ink-muted);">課堂點名台股循環代表主線（點擊各時期查看重點）</span>
+            <span class="badge gold">長度基準：年數</span>
+          </div>
+
+          <div id="cycle-list" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="cycle-bar-row" onclick="selectCycle(0, this)">
+              <div style="font-size:23px;font-weight:700;">日本家電 / 地產</div>
+              <div class="cycle-track"><div class="cycle-fill" style="width:40%;background:#5c9eff;">消費起飛</div></div>
+              <div class="num" style="font-size:32px;font-weight:700;text-align:right;color:#5c9eff;">6 年</div>
+            </div>
+            <div class="cycle-bar-row" onclick="selectCycle(1, this)">
+              <div style="font-size:23px;font-weight:700;">美國 NB / PC 網通</div>
+              <div class="cycle-track"><div class="cycle-fill" style="width:66%;background:#3dd2c6;">個人電腦與網通</div></div>
+              <div class="num" style="font-size:32px;font-weight:700;text-align:right;color:var(--teal);">10 年</div>
+            </div>
+            <div class="cycle-bar-row" onclick="selectCycle(2, this)">
+              <div style="font-size:23px;font-weight:700;">中國原物料</div>
+              <div class="cycle-track"><div class="cycle-fill" style="width:53%;background:#7ea6c8;">基礎建設大爆發</div></div>
+              <div class="num" style="font-size:32px;font-weight:700;text-align:right;color:#9cc0df;">8 年</div>
+            </div>
+            <div class="cycle-bar-row" onclick="selectCycle(3, this)">
+              <div style="font-size:23px;font-weight:700;">智慧型行動裝置</div>
+              <div class="cycle-track"><div class="cycle-fill" style="width:86%;background:#4bc4b8;">iPhone 供應鏈長榮景</div></div>
+              <div class="num" style="font-size:32px;font-weight:700;text-align:right;color:var(--teal);">13 年</div>
+            </div>
+            <div class="cycle-bar-row selected" onclick="selectCycle(4, this)">
+              <div style="font-size:23px;font-weight:900;color:var(--gold);">AI 人工智慧（2023 起）</div>
+              <div class="cycle-track"><div class="cycle-fill cycle-ai-stripe" style="width:94%;">第八次循環・進行中 ⟶</div></div>
+              <div class="num" style="font-size:32px;font-weight:700;text-align:right;color:var(--gold);">10 年+</div>
+            </div>
+          </div>
+
+          <div id="cycle-detail" style="margin-top:14px;padding:22px 28px;border-radius:16px;background:rgba(230,179,90,0.09);border:1px solid rgba(230,179,90,0.35);font-size:22px;color:#e8e2d5;">
+            <strong style="color:var(--gold);">第八次循環（AI，2023 起）：</strong>目前僅走約 3～4 年，對比歷史動輒 6～13 年的長週期，AI 大趨勢仍在初升段而非終點。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 08 : 修正 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="二・台股長線循環與股價評價" data-page="8">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q07・系統性修正</span>
+          <span class="badge teal">互動圖表</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">修正</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2026 年底暴跌 <span class="hl-coral">15,000 點</span>、跌破年線，是 AI 長多榮景中的<strong>第二次系統性修正</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:23px;font-weight:700;color:var(--gold);">「股價上漲靠錢堆，下跌靠風吹」</div>
+            <div class="tab-group">
+              <button class="btn-tab active" onclick="focusCrash('all', this)">兩次修正總覽</button>
+              <button class="btn-tab" onclick="focusCrash('c1', this)">2025 關稅戰</button>
+              <button class="btn-tab coral" onclick="focusCrash('c2', this)">2026 暴跌 15,000 點</button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 1600 390" style="width:100%;height:390px;">
+            <!-- Annual line (年線) -->
+            <path d="M 80 300 Q 520 268 920 215 T 1520 150" fill="none" stroke="#3dd2c6" stroke-width="3" stroke-dasharray="10 8" />
+            <text x="1518" y="136" text-anchor="end" fill="#3dd2c6" font-size="18" font-weight="700">年線（過去一年投資人平均成本）</text>
+
+            <!-- Price path -->
+            <path d="M 80 330 L 280 245 L 430 190 L 530 278 L 690 215 L 1060 72 L 1265 258 L 1510 195" fill="none" stroke="#e6b35a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+
+            <!-- Highlight 1st correction -->
+            <g id="crash-1" style="transition:opacity 0.35s;">
+              <circle cx="530" cy="278" r="22" fill="rgba(230,179,90,0.18)" />
+              <circle cx="530" cy="278" r="9" fill="#e6b35a" stroke="#0a101d" stroke-width="3" />
+              <rect x="395" y="298" width="270" height="62" rx="12" fill="rgba(23,35,60,0.95)" stroke="rgba(230,179,90,0.45)" />
+              <text x="530" y="325" text-anchor="middle" fill="#e6b35a" font-size="18" font-weight="700">第一次修正・2025</text>
+              <text x="530" y="349" text-anchor="middle" fill="#d6deec" font-size="16">關稅戰政策衝擊</text>
+            </g>
+
+            <!-- Highlight 2nd correction -->
+            <g id="crash-2" style="transition:opacity 0.35s;">
+              <line x1="1060" y1="72" x2="1265" y2="72" stroke="rgba(240,100,91,0.4)" stroke-dasharray="5 5" />
+              <line x1="1265" y1="72" x2="1265" y2="258" stroke="#f0645b" stroke-width="4" />
+              <circle cx="1265" cy="258" r="26" fill="rgba(240,100,91,0.22)" />
+              <circle cx="1265" cy="258" r="10" fill="#f0645b" stroke="#0a101d" stroke-width="3" />
+              <text x="1310" y="128" fill="#f0645b" font-family="Space Grotesk" font-size="44" font-weight="700">-15,000 點</text>
+              <rect x="1110" y="286" width="320" height="66" rx="12" fill="rgba(40,18,22,0.95)" stroke="rgba(240,100,91,0.6)" />
+              <text x="1270" y="314" text-anchor="middle" fill="#f0645b" font-size="18" font-weight="700">第二次修正・2026 10–11 月</text>
+              <text x="1270" y="339" text-anchor="middle" fill="#f4d8d6" font-size="16">跌破年線＝近一年平均都在賠錢</text>
+            </g>
+          </svg>
+
+          <div id="crash-note" style="padding:20px 28px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:21px;color:#d6deec;">
+            台灣上半年漲幅全球領先，遇到雜音與政策逆風時自然修正最重；但這屬於長多格局中的第二次系統性修正，並非 AI 趨勢終結。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 09 : 評價 (Data Interactive Calculator) ============ -->
+    <section class="slide" data-chapter="二・台股長線循環與股價評價" data-page="9">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q08・目標價公式</span>
+          <span class="badge teal">互動試算器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">評價</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2026 年底並非 2027 年訂單消失，而是市場擔憂政策放緩，將高本益比 AI 族群進行<strong>估值下修（PE 下調）</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <div class="eq-board">
+            <div class="eq-term">
+              <div class="eq-val" id="eq-tp" style="color:var(--coral);">400</div>
+              <div class="eq-label">TP 目標價 <span id="eq-delta" class="badge coral" style="margin-left:8px;">-28.6%</span></div>
+            </div>
+            <div class="eq-symbol">=</div>
+            <div class="eq-term">
+              <div class="eq-val" id="eq-eps" style="color:var(--teal);">25</div>
+              <div class="eq-label">EPS 基本面（產業界決定）</div>
+            </div>
+            <div class="eq-symbol">×</div>
+            <div class="eq-term">
+              <div class="eq-val" id="eq-pe" style="color:var(--gold);">16×</div>
+              <div class="eq-label">PE 本益比（金融市場決定）</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:10px 30px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;margin-bottom:14px;">
+                <span style="color:var(--teal);">調整 EPS（基準為 $20）</span>
+                <span class="num" id="sl-eps-lbl" style="color:var(--teal);">$25 (+25%)</span>
+              </div>
+              <input id="sl-eps" type="range" class="deck-slider teal" min="12" max="36" step="1" value="25" oninput="updateTP()" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:700;margin-bottom:14px;">
+                <span style="color:var(--gold);">調整 PE 倍數（基準高估值 28×）</span>
+                <span class="num" id="sl-pe-lbl" style="color:var(--gold);">16× (-42.9%)</span>
+              </div>
+              <input id="sl-pe" type="range" class="deck-slider" min="10" max="35" step="1" value="16" oninput="updateTP()" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+            <div style="display:flex;gap:28px;align-items:center;font-size:21px;">
+              <span>基準高估值情境：<strong class="num" style="color:var(--ink);">$20 × 28× = $560</strong></span>
+              <span style="color:var(--ink-dim);">|</span>
+              <span id="tp-verdict" style="color:var(--coral);font-weight:700;">即使 EPS 成長 25%，PE 殺估值仍讓股價大跌！</span>
+            </div>
+            <div class="tab-group">
+              <button class="btn-tab coral active" onclick="setTPPreset(25, 16, this)">營收創高卻大跌</button>
+              <button class="btn-tab teal" onclick="setTPPreset(28, 28, this)">估值修復情境</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10 : 陷阱 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="二・台股長線循環與股價評價" data-page="10">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q09・景氣循環股</span>
+          <span class="badge teal">互動比較圖</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">陷阱</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">記憶體等景氣循環股在獲利暴衝時算出的<strong>極低本益比</strong>反而是高點陷阱，應改看<span class="hl-teal">股價淨值比（PB）</span>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span id="trap-heading" style="font-size:24px;font-weight:700;color:var(--gold);">景氣循環股：買在高本益比・賣在低本益比</span>
+            <div class="tab-group">
+              <button class="btn-tab" onclick="switchTrapMode('growth', this)">一般成長股（看 PE）</button>
+              <button class="btn-tab active" onclick="switchTrapMode('cyclical', this)">景氣循環股（改看 PB）</button>
+            </div>
+          </div>
+
+          <svg id="svg-trap" viewBox="0 0 1600 390" style="width:100%;height:390px;">
+            <line x1="80" y1="210" x2="1520" y2="210" stroke="rgba(255,255,255,0.08)" stroke-dasharray="6 6" />
+            <!-- Price wave (leads earnings) -->
+            <path id="trap-price" d="M 100 280 C 260 280, 420 80, 620 80 C 820 80, 980 310, 1180 310 C 1340 310, 1440 210, 1520 170" fill="none" stroke="#e6b35a" stroke-width="6" stroke-linecap="round" />
+            <!-- Earnings wave (lags price) -->
+            <path id="trap-eps" d="M 100 315 C 340 315, 560 95, 760 95 C 960 95, 1140 315, 1340 315 C 1440 315, 1490 270, 1520 245" fill="none" stroke="#3dd2c6" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
+
+            <!-- Cyclical callouts -->
+            <g id="trap-cyc-labels">
+              <circle cx="240" cy="272" r="14" fill="#3dd2c6" />
+              <rect x="120" y="160" width="245" height="72" rx="14" fill="rgba(14,34,42,0.95)" stroke="#3dd2c6" stroke-width="2" />
+              <text x="242" y="191" text-anchor="middle" fill="#3dd2c6" font-size="20" font-weight="700">買點：虧損或高 PE</text>
+              <text x="242" y="218" text-anchor="middle" fill="#c7d6e6" font-size="16">谷底轉機・看低 PB 佈局</text>
+
+              <circle cx="760" cy="112" r="14" fill="#f0645b" />
+              <rect x="640" y="20" width="265" height="72" rx="14" fill="rgba(42,18,22,0.95)" stroke="#f0645b" stroke-width="2" />
+              <text x="772" y="51" text-anchor="middle" fill="#f0645b" font-size="20" font-weight="700">高點陷阱：PE 極低</text>
+              <text x="772" y="78" text-anchor="middle" fill="#f4d8d6" font-size="16">獲利創高・股價已先行見頂</text>
+            </g>
+
+            <!-- Growth callouts (hidden initially) -->
+            <g id="trap-gro-labels" style="display:none;">
+              <rect x="260" y="110" width="380" height="120" rx="18" fill="rgba(23,35,60,0.95)" stroke="#3dd2c6" stroke-width="2" />
+              <text x="450" y="156" text-anchor="middle" fill="#3dd2c6" font-size="26" font-weight="700">一般成長股邏輯</text>
+              <text x="450" y="198" text-anchor="middle" fill="#d6deec" font-size="21">買在低本益比、賣在高本益比</text>
+              <rect x="820" y="110" width="430" height="120" rx="18" fill="rgba(23,35,60,0.95)" stroke="#e6b35a" stroke-width="2" />
+              <text x="1035" y="156" text-anchor="middle" fill="#e6b35a" font-size="26" font-weight="700">關鍵差異</text>
+              <text x="1035" y="198" text-anchor="middle" fill="#d6deec" font-size="21">獲利具延續性，不會暴衝後驟降</text>
+            </g>
+
+            <g font-size="18" font-family="Noto Sans TC" transform="translate(1180,358)">
+              <line x1="0" y1="0" x2="34" y2="0" stroke="#e6b35a" stroke-width="5" />
+              <text x="44" y="6" fill="#d6deec">股價（領先）</text>
+              <line x1="175" y1="0" x2="209" y2="0" stroke="#3dd2c6" stroke-width="4" stroke-dasharray="8 6" />
+              <text x="219" y="6" fill="#d6deec">EPS 獲利（落後）</text>
+            </g>
+          </svg>
+
+          <div id="trap-footer" style="padding:20px 28px;border-radius:16px;background:rgba(240,100,91,0.09);border:1px solid rgba(240,100,91,0.35);font-size:22px;">
+            <strong style="color:var(--coral);">口試答題關鍵：</strong>市場預期景氣將反轉而提前下修股價，此時算出極低 PE 只是後視鏡幻覺，景氣循環股要改看 <strong>PB（股價淨值比）</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 11 : 量價 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="二・台股長線循環與股價評價" data-page="11">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q10・籌碼結構</span>
+          <span class="badge teal">互動圖表</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">量價</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">股票市場永遠<strong>「漲得緩、跌得急」</strong>，無量大漲往往只是套牢者惜售的反彈陷阱。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <div class="tab-group" style="width:100%;display:grid;grid-template-columns:repeat(4,1fr);">
+            <button class="btn-tab teal active" onclick="setPV(0, this)">多頭・價漲量增</button>
+            <button class="btn-tab teal" onclick="setPV(1, this)">多頭・價跌量縮</button>
+            <button class="btn-tab coral" onclick="setPV(2, this)">空頭・價跌量增</button>
+            <button class="btn-tab coral" onclick="setPV(3, this)">空頭・價漲量縮（陷阱）</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:42px;align-items:center;margin:18px 0;">
+            <svg id="svg-pv" viewBox="0 0 880 360" style="width:100%;height:360px;">
+              <!-- rendered dynamically by JS -->
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:22px;">
+              <span id="pv-badge" class="badge teal" style="width:fit-content;font-size:19px;padding:10px 20px;">健康多頭訊號</span>
+              <div id="pv-title" style="font-size:44px;font-weight:900;line-height:1.2;">價漲量增<br /><span style="color:var(--teal);">買盤持續歸隊</span></div>
+              <div id="pv-desc" style="font-size:23px;line-height:1.65;color:#cfd8e8;">價格緩步墊高、成交量同步放大，代表追價意願健康，是多頭格局的核心結構。</div>
+            </div>
+          </div>
+
+          <div style="padding:18px 28px;border-radius:14px;background:rgba(230,179,90,0.08);border:1px solid rgba(230,179,90,0.3);font-size:22px;display:flex;justify-content:space-between;align-items:center;">
+            <span>課堂金句：<strong style="color:var(--gold);">「搶反彈像搶銀行，搶到要跑」</strong></span>
+            <span style="color:var(--ink-muted);font-size:19px;">大漲無量常見於國安基金進場或消息面刺激</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 12 : 供需 (Data Interactive) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="12">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q11・牛肉麵比喻</span>
+          <span class="badge teal">互動圖解</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">供需</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2026 年底 AI 危機不是沒人吃麵，而是<strong>供給受限讓出餐變慢</strong>，方向不變屬於<strong>短空長多</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:22px;font-weight:700;color:var(--ink-muted);">點擊切換供給瓶頸，觀察牛肉麵店（AI 產能）受限狀況</span>
+            <div class="tab-group" id="noodle-mode-tabs">
+              <button class="btn-tab coral" onclick="setNoodleMode('demand', this)">經濟大衰退（需求歸零）</button>
+              <button class="btn-tab active" onclick="setNoodleMode('supply', this)">AI 現況（供給受限）</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:34px;margin:18px 0;">
+            <!-- Demand Bar -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+                <span style="font-size:26px;font-weight:700;">剛性需求訂單（排隊客人的胃口）</span>
+                <span id="nd-val" class="num" style="font-size:52px;font-weight:700;color:var(--gold);">1,000 碗</span>
+              </div>
+              <div class="cycle-track" style="height:56px;">
+                <div id="nd-bar" style="height:100%;width:100%;background:linear-gradient(90deg,var(--gold),#f2cc80);border-radius:999px;display:flex;align-items:center;padding-left:26px;color:#0b111e;font-size:21px;font-weight:900;transition:width 0.55s ease;">
+                  真實需求強勁不變
+                </div>
+              </div>
+            </div>
+
+            <!-- Supply Bar -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+                <span style="font-size:26px;font-weight:700;">實際可交付產能（廚房能煮出的量）</span>
+                <span id="ns-val" class="num" style="font-size:52px;font-weight:700;color:var(--coral);">250 碗</span>
+              </div>
+              <div class="cycle-track" style="height:56px;position:relative;">
+                <div id="ns-bar" style="height:100%;width:25%;background:linear-gradient(90deg,var(--coral),#ff938c);border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:900;transition:width 0.55s ease;">
+                  25%
+                </div>
+                <span style="position:absolute;right:26px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--ink-muted);">缺口 750 碗：遞延而非消失</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;" id="bottleneck-chips">
+              <button class="toggle-chip active" onclick="toggleBottleneck(this)">美國法規限制</button>
+              <button class="toggle-chip active" onclick="toggleBottleneck(this)">晶片出口管制</button>
+              <button class="toggle-chip active" onclick="toggleBottleneck(this)">缺電瓶頸</button>
+              <button class="toggle-chip active" onclick="toggleBottleneck(this)">資金缺錢</button>
+            </div>
+            <span id="noodle-verdict" class="badge teal" style="font-size:21px;padding:12px 24px;">結論：短空長多</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 13 : 泡沫 (Content Hero Dramatic Split) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="13">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q12・危機本質</span>
+          <span class="badge">視覺重點</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">泡沫</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">這波並非 AI 產業泡沫，而是「大家忘了怎麼付錢」引發的<span class="hl-coral">AI 帶動之金融泡沫</span>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="foam-split reveal d1">
+          <div class="foam-half left">
+            <span class="badge teal" style="font-size:18px;margin-bottom:26px;">產業本質</span>
+            <div style="font-size:94px;font-weight:900;line-height:1.1;color:var(--teal);margin-bottom:24px;">是真的</div>
+            <div style="font-size:29px;color:#d9f0ee;line-height:1.6;">AI 應用真實存在<br />需求並未消失</div>
+          </div>
+          <div class="foam-divider"></div>
+          <div class="foam-half right">
+            <span class="badge coral" style="font-size:18px;margin-bottom:26px;">金融現象</span>
+            <div style="font-size:94px;font-weight:900;line-height:1.1;color:var(--coral);margin-bottom:24px;">舉債蓋廠</div>
+            <div style="font-size:29px;color:#f4d8d6;line-height:1.6;">從自有現金變成舉債<br />連美國政府都發債搶錢</div>
+          </div>
+        </div>
+
+        <div class="reveal d2" style="margin-top:24px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:22px;color:var(--ink-muted);">
+          <span>歷史重演：</span>
+          <span class="pill-mini">鐵路革命</span>
+          <span style="color:var(--gold);">⟶</span>
+          <span class="pill-mini">電力革命</span>
+          <span style="color:var(--gold);">⟶</span>
+          <span class="pill-mini">網路革命</span>
+          <span style="color:var(--gold);">⟶</span>
+          <span class="pill-mini" style="color:var(--gold);border-color:rgba(230,179,90,0.5);">2026 AI 資本週期</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 14 : 裂痕 (Data Interactive Circular Loop) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="14">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q13・循環融資</span>
+          <span class="badge teal">互動流程圖</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">裂痕</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">「輝達銀行」靠擔保讓新創 CSP 借錢回購晶片，一旦內部改組出現<strong>擔保裂痕</strong>，供應鏈信心隨之崩解。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:34px;align-items:center;">
+          <svg id="svg-nv-loop" viewBox="0 0 920 500" style="width:100%;height:500px;">
+            <defs>
+              <marker id="arrGold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#e6b35a" />
+              </marker>
+              <marker id="arrTeal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                <path d="M0,0 L10,5 L0,10 Z" fill="#3dd2c6" />
+              </marker>
+            </defs>
+
+            <!-- Top arrow: Nvidia -> Guarantee / Bridge Loan -->
+            <path id="loop-top" d="M 270 135 Q 460 30 650 135" fill="none" stroke="#e6b35a" stroke-width="5" stroke-dasharray="14 10" style="animation:dashFlow 1.4s linear infinite;" marker-end="url(#arrGold)" />
+            <text id="loop-top-lbl" x="460" y="64" text-anchor="middle" fill="#e6b35a" font-size="21" font-weight="700">預付貨款・過橋貸款擔保</text>
+
+            <!-- Crack badge (hidden in healthy mode) -->
+            <g id="crack-mark" style="display:none;">
+              <rect x="355" y="72" width="210" height="58" rx="14" fill="#2c1215" stroke="#f0645b" stroke-width="3" />
+              <text x="460" y="109" text-anchor="middle" fill="#f0645b" font-size="24" font-weight="900">✕ 擔保中斷裂痕</text>
+            </g>
+
+            <!-- Bottom arrow: CSP -> Buy Nvidia chips -->
+            <path id="loop-bot" d="M 650 365 Q 460 470 270 365" fill="none" stroke="#3dd2c6" stroke-width="5" stroke-dasharray="14 10" style="animation:dashFlow 1.4s linear infinite;" marker-end="url(#arrTeal)" />
+            <text x="460" y="458" text-anchor="middle" fill="#3dd2c6" font-size="21" font-weight="700">回頭採購輝達晶片</text>
+
+            <!-- Node: Nvidia -->
+            <g class="clickable-node" onclick="selectNvNode('nv')">
+              <rect x="45" y="165" width="245" height="170" rx="26" fill="#182745" stroke="#e6b35a" stroke-width="3" />
+              <text x="167" y="238" text-anchor="middle" fill="#e6b35a" font-family="Space Grotesk" font-size="36" font-weight="700">NVIDIA</text>
+              <text x="167" y="280" text-anchor="middle" fill="#d6deec" font-size="20">輝達銀行・資金來源</text>
+            </g>
+
+            <!-- Node: CSP -->
+            <g class="clickable-node" onclick="selectNvNode('csp')">
+              <rect id="csp-box" x="630" y="165" width="245" height="170" rx="26" fill="#142937" stroke="#3dd2c6" stroke-width="3" style="transition:all 0.35s;" />
+              <text x="752" y="238" text-anchor="middle" fill="#3dd2c6" font-size="32" font-weight="900">新創 CSP</text>
+              <text id="csp-sub" x="752" y="280" text-anchor="middle" fill="#d6deec" font-size="20">借錢建置資料中心</text>
+            </g>
+
+            <!-- Center label -->
+            <text x="460" y="242" text-anchor="middle" fill="#7c8ca8" font-size="22" font-weight="700">循環融資</text>
+            <text x="460" y="274" text-anchor="middle" fill="#5e6d88" font-size="18">Bridge Loan Loop</text>
+          </svg>
+
+          <div style="display:flex;flex-direction:column;gap:24px;border-left:1px solid var(--border);padding-left:34px;">
+            <button id="btn-crack" class="btn-tab coral" style="padding:18px 26px;font-size:22px;border:2px solid var(--coral);" onclick="toggleCrack()">觸發治理改組裂痕</button>
+            <div id="nv-info" style="padding:26px;border-radius:18px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:22px;line-height:1.68;color:#d6deec;">
+              <strong style="color:var(--gold);">運作狀態：正常循環</strong><br />輝達透過預付貨款與口頭擔保幫助新創雲端公司取得過橋貸款，交換條件是對方買回輝達晶片，撐起高速擴張。
+            </div>
+            <div style="font-size:17px;color:var(--ink-dim);">💡 點擊按鈕模擬裂痕，或點擊左右節點查看角色。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 15 : 煞車 (Content Hero + Interactive Arms) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="15">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q14・治理變局</span>
+          <span class="badge">視覺重點</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">煞車</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">黃仁勳辭職 <strong>12 天</strong>後回歸「高興兩天就好」，因為身後多了<span class="hl-coral">四隻手</span>拉住輝達的暴衝速度。</p>
+        </div>
+      </div>
+      <div class="slide-body interactive" style="position:relative;display:flex;align-items:center;justify-content:center;">
+        <!-- Center Speedometer Core -->
+        <div style="position:relative;width:440px;height:440px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 440 440" style="position:absolute;inset:0;width:100%;height:100%;">
+            <circle cx="220" cy="220" r="205" fill="rgba(17,26,46,0.9)" stroke="rgba(230,179,90,0.32)" stroke-width="3" stroke-dasharray="16 12" style="transform-origin:220px 220px;animation:spinSlow 36s linear infinite;" />
+            <circle cx="220" cy="220" r="172" fill="none" stroke="rgba(240,100,91,0.4)" stroke-width="2" />
+          </svg>
+          <div style="position:relative;z-index:2;text-align:center;">
+            <div style="font-size:19px;color:var(--gold);letter-spacing:0.14em;font-weight:700;">2026 / 11</div>
+            <div class="num" style="font-size:138px;font-weight:700;line-height:0.95;color:var(--ink);">12<span style="font-size:44px;margin-left:6px;">天</span></div>
+            <div style="font-size:21px;color:var(--coral);font-weight:700;margin-top:8px;">辭職又回歸・速度放緩</div>
+          </div>
+        </div>
+
+        <!-- 4 Braking Hands -->
+        <div class="brake-arm active" style="left:60px;top:46px;" onclick="selectBrake(this)">
+          <div style="color:var(--coral);font-weight:700;font-size:16px;margin-bottom:6px;">煞車手 01</div>
+          <div style="font-size:27px;font-weight:900;margin-bottom:6px;">新董事長留任</div>
+          <div style="font-size:19px;color:var(--ink-muted);">終結一人說了算的扁平化管理</div>
+        </div>
+        <div class="brake-arm" style="right:60px;top:46px;" onclick="selectBrake(this)">
+          <div style="color:var(--coral);font-weight:700;font-size:16px;margin-bottom:6px;">煞車手 02</div>
+          <div style="font-size:27px;font-weight:900;margin-bottom:6px;">財務長嚴審融資</div>
+          <div style="font-size:19px;color:var(--ink-muted);">無限制口頭擔保走入歷史</div>
+        </div>
+        <div class="brake-arm" style="left:60px;bottom:64px;" onclick="selectBrake(this)">
+          <div style="color:var(--coral);font-weight:700;font-size:16px;margin-bottom:6px;">煞車手 03</div>
+          <div style="font-size:27px;font-weight:900;margin-bottom:6px;">進出口管制委員會</div>
+          <div style="font-size:19px;color:var(--ink-muted);">設立國家級出口與算力審查機制</div>
+        </div>
+        <div class="brake-arm" style="right:60px;bottom:64px;" onclick="selectBrake(this)">
+          <div style="color:var(--coral);font-weight:700;font-size:16px;margin-bottom:6px;">煞車手 04</div>
+          <div style="font-size:27px;font-weight:900;margin-bottom:6px;">加強法遵內控</div>
+          <div style="font-size:19px;color:var(--ink-muted);">「一年一款伺服器」節奏被迫放慢</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 16 : 分歧 (Data Interactive 3-Pole Map) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="16">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q15・地緣生態</span>
+          <span class="badge teal">互動三角圖</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">分歧</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">美國雲端主張<strong>閉源寡占</strong>、中國傾向<span class="hl-teal">開源低價</span>，夾縫中的輝達因而與美國反中派正面衝突。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:38px;align-items:center;">
+          <svg viewBox="0 0 860 470" style="width:100%;height:470px;">
+            <!-- Triangle conflict lines -->
+            <line id="tri-us-cn" x1="210" y1="350" x2="650" y2="350" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-dasharray="8 8" />
+            <line id="tri-us-nv" x1="210" y1="350" x2="430" y2="95" stroke="#f0645b" stroke-width="5" stroke-dasharray="12 8" style="animation:dashFlow 1.6s linear infinite;" />
+            <line id="tri-cn-nv" x1="650" y1="350" x2="430" y2="95" stroke="#3dd2c6" stroke-width="4" stroke-dasharray="10 8" />
+
+            <text x="275" y="205" text-anchor="middle" fill="#f0645b" font-size="18" font-weight="700" transform="rotate(-48 275 205)">激烈利益衝突</text>
+            <text x="590" y="205" text-anchor="middle" fill="#3dd2c6" font-size="18" font-weight="700" transform="rotate(48 590 205)">東南亞過水賣算力</text>
+
+            <!-- Pole: Nvidia -->
+            <g class="clickable-node" onclick="selectPole('nv')">
+              <circle cx="430" cy="95" r="76" fill="#1b2945" stroke="#e6b35a" stroke-width="4" />
+              <text x="430" y="90" text-anchor="middle" fill="#e6b35a" font-size="28" font-weight="900">輝達</text>
+              <text x="430" y="122" text-anchor="middle" fill="#d6deec" font-size="17">開源賺全球錢</text>
+            </g>
+            <!-- Pole: US -->
+            <g class="clickable-node" onclick="selectPole('us')">
+              <circle cx="205" cy="355" r="82" fill="#2a1820" stroke="#f0645b" stroke-width="4" />
+              <text x="205" y="348" text-anchor="middle" fill="#f0645b" font-size="27" font-weight="900">美國陣營</text>
+              <text x="205" y="382" text-anchor="middle" fill="#f4d8d6" font-size="17">閉源高利潤</text>
+            </g>
+            <!-- Pole: China -->
+            <g class="clickable-node" onclick="selectPole('cn')">
+              <circle cx="655" cy="355" r="82" fill="#122a33" stroke="#3dd2c6" stroke-width="4" />
+              <text x="655" y="348" text-anchor="middle" fill="#3dd2c6" font-size="27" font-weight="900">中國陣營</text>
+              <text x="655" y="382" text-anchor="middle" fill="#d5f2ef" font-size="17">開源壓價格</text>
+            </g>
+          </svg>
+
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div class="tab-group" id="pole-tabs" style="display:grid;grid-template-columns:repeat(3,1fr);">
+              <button class="btn-tab coral" onclick="selectPole('us')">美國</button>
+              <button class="btn-tab teal" onclick="selectPole('cn')">中國</button>
+              <button class="btn-tab active" onclick="selectPole('nv')">輝達</button>
+            </div>
+            <div id="pole-card" style="padding:32px;border-radius:20px;background:rgba(230,179,90,0.09);border:1px solid rgba(230,179,90,0.4);min-height:270px;">
+              <div style="font-size:32px;font-weight:900;color:var(--gold);margin-bottom:16px;">黃仁勳・輝達</div>
+              <div style="font-size:23px;line-height:1.7;color:#e5e9f2;">為了做全球生意賺大錢，傾向<strong>開源生態</strong>並透過<strong>新加坡等東南亞據點「過水」賣算力</strong>，因此與美國反中派及閉源陣營爆發激烈利益衝突。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 17 : 折舊 (Content Hero Mega Number) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="17">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q16・硬體供應鏈</span>
+          <span class="badge">視覺重點</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">折舊</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">台灣集中全球 <strong>90%</strong> AI 硬體供應鏈，時程遞延到 <span class="hl-coral">2028～2029</span> 讓先砸重金擴廠的業者首當其衝。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="hero-90-stage">
+          <div style="text-align:center;" class="reveal d1">
+            <div style="font-size:24px;color:var(--gold);font-weight:700;letter-spacing:0.14em;margin-bottom:8px;">全球 AI 硬體供應鏈集中度</div>
+            <div class="num" style="font-size:248px;font-weight:700;line-height:0.86;background:linear-gradient(155deg,#fff4d9 10%,var(--gold) 55%,#a66d20 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 20px 50px rgba(230,179,90,0.22));">90%</div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;">
+              <span class="pill-mini">晶圓代工</span>
+              <span class="pill-mini">PCB</span>
+              <span class="pill-mini">散熱</span>
+              <span class="pill-mini">滑軌</span>
+              <span class="pill-mini">ODM 組裝</span>
+            </div>
+          </div>
+
+          <div class="panel reveal d2" style="padding:46px 44px;display:flex;flex-direction:column;gap:34px;">
+            <div>
+              <div style="font-size:20px;color:var(--coral);font-weight:700;margin-bottom:14px;">「一年一款」時程被迫後延</div>
+              <div style="display:flex;align-items:center;gap:22px;">
+                <span class="num" style="font-size:58px;font-weight:700;color:var(--ink-dim);text-decoration:line-through;">2027</span>
+                <span style="font-size:44px;color:var(--coral);font-weight:900;">⟶</span>
+                <span class="num" style="font-size:58px;font-weight:700;color:var(--coral);">2028–2029</span>
+              </div>
+            </div>
+            <div style="height:2px;background:var(--border);"></div>
+            <div style="font-size:25px;line-height:1.65;color:#d9e0ec;">
+              提前買地、擴廠、砸資本支出<br />
+              （如 <strong style="color:var(--gold);">大立光</strong> 規劃投入 CPO 矽光子）<br />
+              <span style="color:var(--coral);font-weight:700;">最先面臨折舊壓力與估值下修。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 18 : 遲滯 (Data Interactive Lead-Time Slider) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="18">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q17・恐龍的尾巴</span>
+          <span class="badge teal">互動模擬器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">遲滯</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">台積電製程長達 <strong>4～6 個月</strong>且沒人敢抽單，是最後才反應反轉的<strong>「恐龍尾巴」</strong>；短期要看 <span class="hl-teal">20 天</span>交期族群。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span style="font-size:24px;font-weight:700;">拖動時間軸：景氣反轉訊號發出後第 <span id="lag-day" class="num" style="color:var(--gold);font-size:36px;">35</span> 天</span>
+              <span class="badge gold">恐龍身體傳導模擬</span>
+            </div>
+            <input id="sl-lag" type="range" class="deck-slider" min="0" max="180" step="1" value="35" oninput="updateLag()" />
+            <div style="display:flex;justify-content:space-between;font-size:16px;color:var(--ink-dim);margin-top:8px;" class="num">
+              <span>Day 0（反轉開始）</span><span>Day 20</span><span>Day 90</span><span>Day 120–180（4–6 個月）</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:30px;margin:20px 0;">
+            <!-- ODM / Passive components -->
+            <div style="padding:26px 32px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,0.03);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <div>
+                  <span style="font-size:28px;font-weight:900;">被動元件 / ODM 組裝廠</span>
+                  <span class="badge teal" style="margin-left:14px;">交期僅 20 天・領先指標</span>
+                </div>
+                <span id="odm-status" class="badge coral" style="font-size:20px;padding:10px 20px;">已感應轉弱！</span>
+              </div>
+              <div class="cycle-track" style="height:36px;">
+                <div id="odm-wave" style="height:100%;width:100%;background:linear-gradient(90deg,var(--coral),#ff948d);border-radius:999px;transition:width 0.25s, background 0.3s;"></div>
+              </div>
+            </div>
+
+            <!-- TSMC -->
+            <div style="padding:26px 32px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,0.03);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <div>
+                  <span style="font-size:28px;font-weight:900;">台積電先進製程（恐龍的尾巴）</span>
+                  <span class="badge gold" style="margin-left:14px;">製程 4–6 個月・落後指標</span>
+                </div>
+                <span id="tsmc-status" class="badge teal" style="font-size:20px;padding:10px 20px;">產能仍滿載（客戶不敢抽單）</span>
+              </div>
+              <div class="cycle-track" style="height:36px;">
+                <div id="tsmc-wave" style="height:100%;width:24%;background:linear-gradient(90deg,var(--teal),#7be6dd);border-radius:999px;transition:width 0.25s, background 0.3s;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:21px;color:var(--ink-muted);text-align:center;">
+            怕一抽單被別人補位、以後排不到產能，因此<strong style="color:var(--gold);">台積電是最後一個反映景氣反轉的指標</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 19 : 轉折 (Data Interactive Roadmap) ============ -->
+    <section class="slide" data-chapter="三・AI 產業鏈、輝達與 2027 趨勢" data-page="19">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q18・政治週期</span>
+          <span class="badge teal">互動路線圖</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">轉折</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">台股預計在 <strong>2027 年第一季末至第二季初</strong>真正落地，由過去的<span class="hl-coral">「瘋牛」</span>轉向 10 年以上的<span class="hl-teal">「慢牛」</span>。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="justify-content:space-between;">
+          <svg viewBox="0 0 1600 290" style="width:100%;height:290px;">
+            <!-- Volatile Crazy Bull -> Smooth Slow Bull -->
+            <path d="M 90 155 L 180 65 L 260 225 L 360 90 L 460 210 L 580 140 L 680 195 C 860 185, 1080 150, 1510 72" fill="none" stroke="url(#bullGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="bullGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f0645b" />
+                <stop offset="45%" stop-color="#e6b35a" />
+                <stop offset="100%" stop-color="#3dd2c6" />
+              </linearGradient>
+            </defs>
+            <text x="270" y="42" text-anchor="middle" fill="#f0645b" font-size="22" font-weight="900">瘋牛劇震區</text>
+            <text x="1280" y="54" text-anchor="middle" fill="#3dd2c6" font-size="22" font-weight="900">10 年以上・慢牛通道 ↗</text>
+
+            <!-- 4 Milestone Nodes -->
+            <g class="clickable-node" onclick="selectRoad(0)">
+              <circle cx="240" cy="215" r="18" fill="#f0645b" stroke="#0a101d" stroke-width="4" />
+              <text x="240" y="266" text-anchor="middle" fill="#f4f1ea" font-family="Space Grotesk" font-size="21" font-weight="700">2026 / 12</text>
+            </g>
+            <g class="clickable-node" onclick="selectRoad(1)">
+              <circle cx="580" cy="140" r="18" fill="#e6b35a" stroke="#0a101d" stroke-width="4" />
+              <text x="580" y="266" text-anchor="middle" fill="#f4f1ea" font-family="Space Grotesk" font-size="21" font-weight="700">2027 / 01</text>
+            </g>
+            <g class="clickable-node" onclick="selectRoad(2)">
+              <circle cx="910" cy="176" r="22" fill="#e6b35a" stroke="#fff" stroke-width="4" />
+              <text x="910" y="266" text-anchor="middle" fill="#e6b35a" font-size="21" font-weight="900">2027 Q1末–Q2初</text>
+            </g>
+            <g class="clickable-node" onclick="selectRoad(3)">
+              <circle cx="1320" cy="108" r="18" fill="#3dd2c6" stroke="#0a101d" stroke-width="4" />
+              <text x="1320" y="266" text-anchor="middle" fill="#3dd2c6" font-size="21" font-weight="700">2027 H2+</text>
+            </g>
+          </svg>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;" id="road-cards">
+            <div class="panel" style="padding:22px;cursor:pointer;border-color:rgba(240,100,91,0.45);" onclick="selectRoad(0)">
+              <div style="color:var(--coral);font-size:17px;font-weight:700;margin-bottom:8px;">2026 / 12</div>
+              <div style="font-size:21px;font-weight:700;margin-bottom:6px;">升息與政權雜音</div>
+              <div style="font-size:17px;color:var(--ink-muted);line-height:1.5;">民主黨掌兩院利益重分配，德州重審資料中心案。</div>
+            </div>
+            <div class="panel" style="padding:22px;cursor:pointer;" onclick="selectRoad(1)">
+              <div style="color:var(--gold);font-size:17px;font-weight:700;margin-bottom:8px;">2027 / 01</div>
+              <div style="font-size:21px;font-weight:700;margin-bottom:6px;">新團隊上任協商</div>
+              <div style="font-size:17px;color:var(--ink-muted);line-height:1.5;">政治協商啟動，口試時點正處不確定性收斂期。</div>
+            </div>
+            <div class="panel" style="padding:22px;cursor:pointer;background:rgba(230,179,90,0.1);border-color:var(--gold);" onclick="selectRoad(2)">
+              <div style="color:var(--gold);font-size:17px;font-weight:700;margin-bottom:8px;">Q1 末～Q2 初</div>
+              <div style="font-size:21px;font-weight:900;margin-bottom:6px;">農曆年後落地</div>
+              <div style="font-size:17px;color:#e5decc;line-height:1.5;">買賣方對明年成長率預期差異收斂，底部確立。</div>
+            </div>
+            <div class="panel" style="padding:22px;cursor:pointer;" onclick="selectRoad(3)">
+              <div style="color:var(--teal);font-size:17px;font-weight:700;margin-bottom:8px;">長線展望</div>
+              <div style="font-size:21px;font-weight:700;margin-bottom:6px;">10 年以上慢牛</div>
+              <div style="font-size:17px;color:var(--ink-muted);line-height:1.5;">揮別過去暴衝瘋牛，回到健康穩健長多。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 20 : 溢價 (Data Interactive Price vs NAV) ============ -->
+    <section class="slide" data-chapter="四・金融商品與市場機制" data-page="20">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q19・ETF 溢價風暴</span>
+          <span class="badge teal">互動模擬器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">溢價</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">含海外成分股 ETF <strong>無 10% 漲幅限制</strong>，散戶瘋追推升溢價至 <span class="hl-coral">24%</span>，反而淪為造市機構無風險套利提款機。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel chart-shell interactive" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;">
+          <div>
+            <div style="margin-bottom:26px;">
+              <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-bottom:12px;">
+                <span>模擬散戶追價情緒（ETF 溢價幅度）</span>
+                <span id="prem-lbl" class="num" style="color:var(--coral);font-size:32px;">+24%</span>
+              </div>
+              <input id="sl-prem" type="range" class="deck-slider coral" min="0" max="24" step="1" value="24" oninput="updatePrem()" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:26px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:20px;margin-bottom:8px;">
+                  <span>一般個股（股數固定・漲停買不到）</span>
+                  <span class="num" style="color:var(--teal);font-weight:700;">上限 +10%（110）</span>
+                </div>
+                <div class="cycle-track" style="height:36px;"><div style="height:100%;width:68%;background:var(--teal);border-radius:999px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:20px;margin-bottom:8px;">
+                  <span>ETF 實際淨值（NAV 基準）</span>
+                  <span class="num" style="color:var(--ink-muted);font-weight:700;">100</span>
+                </div>
+                <div class="cycle-track" style="height:36px;"><div style="height:100%;width:60%;background:#6d7d99;border-radius:999px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:20px;margin-bottom:8px;">
+                  <span style="color:var(--coral);font-weight:700;">海外 ETF 市價（無 10% 限制）</span>
+                  <span id="etf-price-lbl" class="num" style="color:var(--coral);font-weight:700;">124（溢價 24%）</span>
+                </div>
+                <div class="cycle-track" style="height:42px;position:relative;">
+                  <div id="etf-bar" style="height:100%;width:92%;background:linear-gradient(90deg,var(--gold),var(--coral));border-radius:999px;transition:width 0.2s;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="arb-box" style="padding:36px;border-radius:22px;background:rgba(240,100,91,0.1);border:1px solid rgba(240,100,91,0.45);display:flex;flex-direction:column;gap:20px;">
+            <div style="font-size:20px;color:var(--coral);font-weight:700;letter-spacing:0.1em;">無風險套利啟動</div>
+            <div style="display:flex;flex-direction:column;gap:14px;font-size:23px;line-height:1.5;">
+              <div>① 散戶怕賺不到錢，瘋狂追價至 <strong class="num" style="color:var(--coral);" id="arb-p">124</strong></div>
+              <div>② 投信 / 自營商造市部門<strong>大量申購</strong></div>
+              <div>③ 市價倒貨賺走 <strong class="num" style="color:var(--gold);" id="arb-gap">24%</strong> 無風險價差</div>
+              <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);color:var(--coral);font-weight:900;">結果：追高散戶隔天即遭重摔</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 21 : 錯藥 (Content Hero Kinetic) ============ -->
+    <section class="slide" data-chapter="四・金融商品與市場機制" data-page="21">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">Q20・限空令 2.0</span>
+          <span class="badge">視覺重點</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">錯藥</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">2026 年 11 月重挫源自融資斷頭與丙種砍單的<strong>多殺多</strong>，而非空頭狙擊，故限空令 2.0 毫無實質效果。</p>
+        </div>
+      </div>
+      <div class="slide-body" style="position:relative;align-items:center;justify-content:center;">
+        <div class="waterfall-bars">
+          <div class="wf-col" style="height:82%;animation-delay:0s;"></div>
+          <div class="wf-col" style="height:68%;animation-delay:0.25s;"></div>
+          <div class="wf-col" style="height:90%;animation-delay:0.5s;"></div>
+          <div class="wf-col" style="height:56%;animation-delay:0.75s;"></div>
+          <div class="wf-col" style="height:76%;animation-delay:1.0s;"></div>
+          <div class="wf-col" style="height:48%;animation-delay:1.25s;"></div>
+          <div class="wf-col" style="height:62%;animation-delay:1.5s;"></div>
+          <div class="wf-col" style="height:36%;animation-delay:1.75s;"></div>
+        </div>
+
+        <div style="position:relative;z-index:3;text-align:center;" class="reveal d1">
+          <div class="wrong-stamp" style="margin-bottom:28px;">限空令 2.0 無效</div>
+          <div style="font-size:168px;font-weight:900;line-height:0.98;letter-spacing:0.06em;color:var(--ink);text-shadow:0 20px 60px rgba(0,0,0,0.65);">
+            多殺多
+          </div>
+          <div style="font-size:32px;color:#e5d2d0;margin-top:20px;font-weight:500;">不是放空者惡意狙擊，而是賠錢的人恐慌踩踏</div>
+
+          <div style="display:flex;justify-content:center;gap:22px;margin-top:44px;">
+            <span class="panel" style="padding:18px 34px;font-size:23px;font-weight:700;border-color:rgba(240,100,91,0.45);">融資維持率不足斷頭</span>
+            <span style="font-size:30px;color:var(--gold);align-self:center;">×</span>
+            <span class="panel" style="padding:18px 34px;font-size:23px;font-weight:700;border-color:rgba(240,100,91,0.45);">丙種金主關帳砍單（OTC・PCB）</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 22 : 攻略 (Interactive Oral Exam Timer) ============ -->
+    <section class="slide" data-chapter="尾聲・口試實戰攻略" data-page="22">
+      <div class="slide-header">
+        <div class="meta-row">
+          <span class="badge gold">實戰收斂</span>
+          <span class="badge teal">互動計時器</span>
+        </div>
+        <div class="title-line">
+          <h2 class="slide-title">攻略</h2>
+          <div class="title-divider"></div>
+          <p class="slide-takeaway">老師重視<strong>邏輯推演與實際數字</strong>，練習將每題濃縮進 <strong>30～45 秒</strong>的三步黃金結構裡。</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="oral-grid interactive">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+            <div class="formula-step">
+              <div class="step-num">01</div>
+              <div>
+                <div style="font-size:29px;font-weight:900;color:var(--gold);margin-bottom:6px;">先喊核心結論</div>
+                <div style="font-size:22px;color:#cfd8e8;">開頭直接定調立場：「我認為是短空長多，屬於金融泡沫而非產業泡沫。」</div>
+              </div>
+            </div>
+            <div class="formula-step">
+              <div class="step-num">02</div>
+              <div>
+                <div style="font-size:29px;font-weight:900;color:var(--teal);margin-bottom:6px;">帶入關鍵數字</div>
+                <div style="font-size:22px;color:#cfd8e8;">CPI 2%、油價 $100、美債 5%、劃撥驟減 5,018 億、暴跌 15,000 點。</div>
+              </div>
+            </div>
+            <div class="formula-step">
+              <div class="step-num">03</div>
+              <div>
+                <div style="font-size:29px;font-weight:900;color:var(--ink);margin-bottom:6px;">補上 1～2 個比喻</div>
+                <div style="font-size:22px;color:#cfd8e8;">牛肉麵店（供給受限）、恐龍的尾巴（台積電遲滯）、<span class="num">TP = EPS × PE</span>。</div>
+              </div>
+            </div>
+
+            <div class="panel" style="padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;">
+              <div>
+                <div style="font-size:15px;color:var(--gold);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;">隨機抽題練習</div>
+                <div id="quiz-prompt" style="font-size:21px;font-weight:700;">Q11：AI 危機屬於「需求歸零」還是「供給受限」？</div>
+              </div>
+              <button class="btn-tab active" style="flex-shrink:0;" onclick="nextQuiz()">換一題</button>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;">
+            <div class="tab-group">
+              <button class="btn-tab teal" onclick="setTimerDur(30, this)">30 秒快答</button>
+              <button class="btn-tab active" onclick="setTimerDur(45, this)">45 秒完整</button>
+            </div>
+
+            <div style="position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 300 300" style="position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);">
+                <circle cx="150" cy="150" r="130" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="18" />
+                <circle id="timer-ring" cx="150" cy="150" r="130" fill="none" stroke="#3dd2c6" stroke-width="18" stroke-linecap="round" stroke-dasharray="817" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.25s linear, stroke 0.3s;" />
+              </svg>
+              <div style="position:relative;z-index:2;text-align:center;">
+                <div id="timer-num" class="num" style="font-size:96px;font-weight:700;line-height:1;">45</div>
+                <div id="timer-state" style="font-size:19px;color:var(--ink-muted);margin-top:6px;">準備開始</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:14px;width:100%;">
+              <button id="timer-toggle" class="btn-tab teal active" style="flex:1;padding:16px;font-size:21px;" onclick="toggleTimer()">開始計時</button>
+              <button class="btn-tab" style="padding:16px 24px;font-size:21px;border:1px solid var(--border);" onclick="resetTimer()">重置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent minimalist footer -->
+    <div class="deck-footer">
+      <div class="footer-chapter" id="footer-chapter">序幕・口試時空座標</div>
+      <div class="footer-page"><span class="current" id="page-curr">01</span><span>/</span><span id="page-tot">22</span></div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="chart-tooltip" id="tooltip"></div>
+
+  <script>
+    /* ========= Stage Scaling (1920x1080 fixed ratio, zero scroll) ========= */
+    const stage = document.getElementById("stage");
+    function fitStage() {
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitStage);
+    fitStage();
+
+    /* ========= Slide Navigation ========= */
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    document.getElementById("page-tot").textContent = String(totalSlides).padStart(2, "0");
+
+    function goToSlide(idx) {
+      const next = Math.max(0, Math.min(totalSlides - 1, idx));
+      if (next === currentIndex) return;
+      const forward = next > currentIndex;
+
+      slides[currentIndex].classList.remove("active");
+      slides[currentIndex].classList.toggle("prev-out", forward);
+
+      currentIndex = next;
+      slides[currentIndex].classList.remove("prev-out");
+      slides[currentIndex].classList.add("active");
+
+      updateChrome();
+    }
+
+    function updateChrome() {
+      const numStr = String(currentIndex + 1).padStart(2, "0");
+      document.getElementById("page-curr").textContent = numStr;
+      document.getElementById("footer-chapter").textContent = slides[currentIndex].dataset.chapter || "";
+      document.getElementById("progress-fill").style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+    }
+    updateChrome();
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowRight") {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // Click anywhere non-interactive -> next slide
+    stage.addEventListener("click", (e) => {
+      const blocked = e.target.closest("button, input, select, textarea, a, label, [data-goto], .interactive, .clickable-node, .brake-arm, .cycle-bar-row");
+      if (blocked) return;
+      goToSlide(currentIndex + 1);
+    });
+
+    // Jump pills on Cover
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToSlide(Number(btn.dataset.goto));
+      });
+    });
+
+    /* ========= Tooltip Helper ========= */
+    const tip = document.getElementById("tooltip");
+    function showTip(e, html) {
+      tip.innerHTML = html;
+      tip.style.opacity = "1";
+      tip.style.left = Math.min(window.innerWidth - 360, e.clientX + 16) + "px";
+      tip.style.top = Math.max(16, e.clientY - 24) + "px";
+    }
+    function hideTip() {
+      tip.style.opacity = "0";
+    }
+
+    /* ========= Slide 02: Macro Threshold Simulator ========= */
+    let oilOverTwoMonths = true;
+    function toggleOilDur() {
+      oilOverTwoMonths = !oilOverTwoMonths;
+      const btn = document.getElementById("oil-dur-btn");
+      btn.textContent = `連續超過 2 個月：${oilOverTwoMonths ? "是" : "否"}`;
+      btn.classList.toggle("active", oilOverTwoMonths);
+      updateMacro();
+    }
+    function setMacroPreset(cpi, oil, yld, over2, btn) {
+      document.getElementById("sl-cpi").value = cpi;
+      document.getElementById("sl-oil").value = oil;
+      document.getElementById("sl-yield").value = yld;
+      oilOverTwoMonths = over2;
+      const durBtn = document.getElementById("oil-dur-btn");
+      durBtn.textContent = `連續超過 2 個月：${oilOverTwoMonths ? "是" : "否"}`;
+      durBtn.classList.toggle("active", oilOverTwoMonths);
+      if (btn) {
+        btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      updateMacro();
+    }
+    function updateMacro() {
+      const cpi = parseFloat(document.getElementById("sl-cpi").value);
+      const oil = parseFloat(document.getElementById("sl-oil").value);
+      const yld = parseFloat(document.getElementById("sl-yield").value);
+
+      const cpiBad = cpi > 2.0;
+      const oilBad = oil > 100 && oilOverTwoMonths;
+      const yldBad = yld >= 5.0;
+
+      const setArc = (id, pct, color) => {
+        const el = document.getElementById(id);
+        el.style.strokeDashoffset = String(440 - 440 * Math.max(0.05, Math.min(1, pct)));
+        el.style.stroke = color;
+      };
+
+      setArc("arc-cpi", (cpi - 0.5) / 4.0, cpiBad ? "#f0645b" : "#3dd2c6");
+      document.getElementById("val-cpi").textContent = cpi.toFixed(1) + "%";
+      document.getElementById("tag-cpi").textContent = cpiBad ? "超過 2%・通膨疑慮升溫" : "控制於 2% 紅線內";
+      document.getElementById("tag-cpi").setAttribute("fill", cpiBad ? "#f0645b" : "#3dd2c6");
+      document.getElementById("card-cpi").classList.toggle("danger", cpiBad);
+
+      setArc("arc-oil", (oil - 60) / 80, oilBad ? "#f0645b" : oil > 100 ? "#e6b35a" : "#3dd2c6");
+      document.getElementById("val-oil").textContent = "$" + oil;
+      document.getElementById("tag-oil").textContent = oilBad ? "破百且逾 2 個月・通膨壓力" : oil > 100 ? "破百但未滿 2 個月・續觀察" : "油價位於安全區間";
+      document.getElementById("tag-oil").setAttribute("fill", oilBad ? "#f0645b" : oil > 100 ? "#e6b35a" : "#3dd2c6");
+      document.getElementById("card-oil").classList.toggle("danger", oilBad);
+
+      setArc("arc-yield", (yld - 2.5) / 4.0, yldBad ? "#f0645b" : yld >= 4.5 ? "#e6b35a" : "#3dd2c6");
+      document.getElementById("val-yield").textContent = yld.toFixed(2) + "%";
+      document.getElementById("tag-yield").textContent = yldBad ? "站上 5%・市場劇烈震盪警訊" : yld >= 4.5 ? "逼近 5%・密切留意" : "利率壓力相對緩和";
+      document.getElementById("tag-yield").setAttribute("fill", yldBad ? "#f0645b" : yld >= 4.5 ? "#e6b35a" : "#3dd2c6");
+      document.getElementById("card-yield").classList.toggle("danger", yldBad);
+
+      const hits = [cpiBad, oilBad, yldBad].filter(Boolean).length;
+      const dot = document.getElementById("macro-dot");
+      const title = document.getElementById("macro-title");
+      const desc = document.getElementById("macro-desc");
+      const banner = document.getElementById("macro-banner");
+
+      if (hits === 3) {
+        dot.style.background = "var(--coral)";
+        title.style.color = "var(--coral)";
+        title.textContent = "劇烈震盪警戒（3 / 3 項全破）";
+        desc.textContent = "通膨失控疊加借貸成本飆升，估值高檔的風險資產將面臨劇烈震盪！";
+        banner.style.borderColor = "rgba(240,100,91,0.6)";
+        banner.style.background = "rgba(240,100,91,0.12)";
+      } else if (hits >= 1) {
+        dot.style.background = "var(--gold)";
+        title.style.color = "var(--gold)";
+        title.textContent = `通膨警戒區（${hits} / 3 項越線）`;
+        desc.textContent = "部分指標突破臨界，需嚴防美債殖利率長期維持在 5% 以上引發修正。";
+        banner.style.borderColor = "rgba(230,179,90,0.45)";
+        banner.style.background = "rgba(230,179,90,0.08)";
+      } else {
+        dot.style.background = "var(--teal)";
+        title.style.color = "var(--teal)";
+        title.textContent = "總經溫和區（0 / 3 項越線）";
+        desc.textContent = "通膨、油價與殖利率均位於健康水位，有利股市評價穩定擴張。";
+        banner.style.borderColor = "rgba(61,210,198,0.4)";
+        banner.style.background = "rgba(61,210,198,0.08)";
+      }
+    }
+    updateMacro();
+
+    /* ========= Slide 03: M1B/M2 ========= */
+    function focusCross(mode, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const zg = document.getElementById("zone-gold");
+      const zd = document.getElementById("zone-death");
+      zg.style.opacity = mode === "death" ? "0.18" : "1";
+      zd.style.opacity = mode === "gold" ? "0.18" : "1";
+    }
+
+    /* ========= Slide 04: Securities Cash View ========= */
+    function toggleCashView(mode, btn) {
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const box = document.getElementById("cash-note-box");
+      if (mode === "drop") {
+        box.innerHTML = '這筆錢放在交割戶裡、<strong style="color:var(--gold)">「準備進場、還沒買進去」</strong>，是觀察台股後市能否延續買氣的關鍵溫度計。';
+      } else {
+        box.innerHTML = '當水位單月驟減 <strong style="color:var(--coral)">5,018 億元</strong>，代表閒置資金撤出或套牢高檔，<strong style="color:var(--gold)">後續買盤動能明顯不足</strong>。';
+      }
+    }
+
+    /* ========= Slide 06: Central Bank Policy ========= */
+    const policyData = {
+      hike: {
+        v: ["低（25%）", "高（88%）", "高（92%）", "高（86%）"],
+        w: [25, 88, 92, 86],
+        c: ["var(--teal)", "var(--coral)", "var(--coral)", "var(--teal)"],
+        sum: '<strong style="color:var(--coral);">激進跟進升息：</strong>雖可緩解台幣貶值，但會大幅墊高企業資金成本與房貸負擔，拖慢國內景氣。'
+      },
+      hold: {
+        v: ["極高（90%）", "低（30%）", "低（28%）", "危險（24%）"],
+        w: [90, 30, 28, 24],
+        c: ["var(--coral)", "var(--teal)", "var(--teal)", "var(--coral)"],
+        sum: '<strong style="color:var(--gold);">放任台幣貶值：</strong>美台利差拉開加速資金外流美國、台幣重貶，將直接引爆「輸入型通膨」。'
+      },
+      balance: {
+        v: ["低（30%）", "溫和（42%）", "可控（45%）", "穩健（85%）"],
+        w: [30, 42, 45, 85],
+        c: ["var(--teal)", "var(--gold)", "var(--gold)", "var(--teal)"],
+        sum: '<strong style="color:var(--teal);">老師結論：</strong>一邊採取<strong>溫和升息</strong>縮小美台利差，一邊請銀行<strong>協調出口商拋售美金</strong>守匯率，兼顧通膨與景氣。'
+      }
+    };
+    function setPolicy(key, btn) {
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = policyData[key];
+      for (let i = 1; i <= 4; i++) {
+        const lbl = document.getElementById(`pol-v${i}`);
+        const bar = document.getElementById(`pol-b${i}`);
+        lbl.textContent = d.v[i - 1];
+        lbl.style.color = d.c[i - 1];
+        bar.style.width = d.w[i - 1] + "%";
+        bar.style.background = d.c[i - 1];
+      }
+      document.getElementById("pol-summary").innerHTML = d.sum;
+    }
+
+    /* ========= Slide 07: Cycles ========= */
+    const cycleNotes = [
+      '<strong style="color:#5c9eff;">日本家電 / 地產循環（6 年）：</strong>戰後製造與消費升級驅動，走完整 6 年景氣上升段。',
+      '<strong style="color:var(--teal);">美國 NB / PC 網通循環（10 年）：</strong>個人電腦與網路基礎建設普及，長達 10 年的科技主升段。',
+      '<strong style="color:#9cc0df;">中國原物料循環（8 年）：</strong>城鎮化與基礎建設帶動大宗商品與傳產 8 年榮景。',
+      '<strong style="color:var(--teal);">智慧型行動裝置循環（13 年）：</strong>行動上網改寫全球科技生態，創造長達 13 年的大榮景。',
+      '<strong style="color:var(--gold);">第八次循環（AI，2023 起）：</strong>目前僅走約 3～4 年，對比歷史動輒 6～13 年的長週期，AI 大趨勢仍在初升段而非終點。'
+    ];
+    function selectCycle(idx, row) {
+      document.querySelectorAll("#cycle-list .cycle-bar-row").forEach(r => r.classList.remove("selected"));
+      row.classList.add("selected");
+      document.getElementById("cycle-detail").innerHTML = cycleNotes[idx];
+    }
+
+    /* ========= Slide 08: Crash Focus ========= */
+    function focusCrash(mode, btn) {
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("crash-1").style.opacity = mode === "c2" ? "0.2" : "1";
+      document.getElementById("crash-2").style.opacity = mode === "c1" ? "0.2" : "1";
+      const note = document.getElementById("crash-note");
+      if (mode === "c1") {
+        note.innerHTML = '<strong>第一次修正（2025 關稅戰）：</strong>政策逆風帶來的劇烈回測，但並未扭轉 AI 長線資本支出方向。';
+      } else if (mode === "c2") {
+        note.innerHTML = '<strong style="color:var(--coral);">第二次修正（2026 10–11 月）：</strong>台股上半年漲最多、遇到雜音自然跌最重，跌破年線代表過去一年平均成本皆套牢。';
+      } else {
+        note.innerHTML = '台灣上半年漲幅全球領先，遇到雜音與政策逆風時自然修正最重；但這屬於長多格局中的第二次系統性修正，並非 AI 趨勢終結。';
+      }
+    }
+
+    /* ========= Slide 09: TP = EPS × PE ========= */
+    function updateTP() {
+      const eps = Number(document.getElementById("sl-eps").value);
+      const pe = Number(document.getElementById("sl-pe").value);
+      const tp = eps * pe;
+      const base = 20 * 28; // 560
+      const pct = ((tp - base) / base) * 100;
+
+      document.getElementById("eq-eps").textContent = eps;
+      document.getElementById("eq-pe").textContent = pe + "×";
+      document.getElementById("eq-tp").textContent = tp;
+      document.getElementById("eq-tp").style.color = tp >= base ? "var(--teal)" : "var(--coral)";
+
+      const deltaEl = document.getElementById("eq-delta");
+      deltaEl.textContent = (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+      deltaEl.className = "badge " + (pct >= 0 ? "teal" : "coral");
+
+      const epsPct = ((eps - 20) / 20) * 100;
+      const pePct = ((pe - 28) / 28) * 100;
+      document.getElementById("sl-eps-lbl").textContent = `$${eps} (${epsPct >= 0 ? "+" : ""}${epsPct.toFixed(0)}%)`;
+      document.getElementById("sl-pe-lbl").textContent = `${pe}× (${pePct >= 0 ? "+" : ""}${pePct.toFixed(1)}%)`;
+
+      const v = document.getElementById("tp-verdict");
+      if (eps > 20 && tp < base) {
+        v.style.color = "var(--coral)";
+        v.textContent = "即使 EPS 創高，PE 下修仍會讓目標價大跌！";
+      } else if (tp >= base) {
+        v.style.color = "var(--teal)";
+        v.textContent = "當基本面與估值雙升，目標價強勢創高。";
+      } else {
+        v.style.color = "var(--gold)";
+        v.textContent = "觀察估值（PE）收縮對股價的放大效應。";
+      }
+    }
+    function setTPPreset(eps, pe, btn) {
+      document.getElementById("sl-eps").value = eps;
+      document.getElementById("sl-pe").value = pe;
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateTP();
+    }
+    updateTP();
+
+    /* ========= Slide 10: Trap Toggle ========= */
+    function switchTrapMode(mode, btn) {
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const isCyc = mode === "cyclical";
+      document.getElementById("trap-cyc-labels").style.display = isCyc ? "block" : "none";
+      document.getElementById("trap-gro-labels").style.display = isCyc ? "none" : "block";
+      document.getElementById("trap-heading").textContent = isCyc
+        ? "景氣循環股：買在高本益比・賣在低本益比"
+        : "一般成長股：買在低本益比・賣在高本益比";
+      document.getElementById("trap-footer").innerHTML = isCyc
+        ? '<strong style="color:var(--coral);">口試答題關鍵：</strong>市場預期景氣將反轉而提前下修股價，此時算出極低 PE 只是後視鏡幻覺，景氣循環股要改看 <strong>PB（股價淨值比）</strong>。'
+        : '<strong style="color:var(--teal);">對照基準：</strong>一般成長股獲利趨勢穩定向上，因此可遵循低 PE 佈局、高 PE 停利的傳統評價邏輯。';
+    }
+
+    /* ========= Slide 11: Price / Volume ========= */
+    const pvData = [
+      {
+        badge: "健康多頭訊號", bClass: "teal",
+        title: '價漲量增<br /><span style="color:var(--teal);">買盤持續歸隊</span>',
+        desc: "價格緩步墊高、成交量同步放大，代表追價意願健康，是多頭格局的核心結構。",
+        prices: [210, 195, 178, 160, 138, 118, 95, 76],
+        vols: [42, 48, 56, 62, 70, 78, 86, 94],
+        color: "#3dd2c6"
+      },
+      {
+        badge: "多頭回測整理", bClass: "teal",
+        title: '價跌量縮<br /><span style="color:var(--teal);">籌碼惜售穩定</span>',
+        desc: "拉回時成交量明顯萎縮，代表賣壓不重、長線持有者並未恐慌出場，屬於健康整理。",
+        prices: [90, 110, 128, 144, 156, 164, 170, 174],
+        vols: [88, 72, 60, 50, 42, 34, 28, 22],
+        color: "#e6b35a"
+      },
+      {
+        badge: "空頭主跌警報", bClass: "coral",
+        title: '價跌量增<br /><span style="color:var(--coral);">恐慌殺盤出籠</span>',
+        desc: "價格急挫伴隨爆量，代表停損賣壓與多殺多籌碼湧出，切忌盲目接刀。",
+        prices: [70, 92, 122, 154, 182, 206, 226, 240],
+        vols: [38, 48, 60, 74, 84, 92, 98, 100],
+        color: "#f0645b"
+      },
+      {
+        badge: "反彈陷阱", bClass: "coral",
+        title: '價漲量縮<br /><span style="color:var(--coral);">惜售反彈快跑</span>',
+        desc: "大漲卻沒量（如國安基金進場或消息刺激），往往只是套牢者不甘願賣，而非真買盤歸隊。",
+        prices: [220, 198, 174, 152, 134, 118, 106, 98],
+        vols: [78, 60, 48, 38, 30, 26, 22, 18],
+        color: "#f0645b"
+      }
+    ];
+    function setPV(idx, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const d = pvData[idx];
+      const badge = document.getElementById("pv-badge");
+      badge.textContent = d.badge;
+      badge.className = "badge " + d.bClass;
+      document.getElementById("pv-title").innerHTML = d.title;
+      document.getElementById("pv-desc").textContent = d.desc;
+
+      const svg = document.getElementById("svg-pv");
+      let html = '<line x1="50" y1="245" x2="840" y2="245" stroke="rgba(255,255,255,0.12)" stroke-width="2" />';
+      html += '<line x1="50" y1="345" x2="840" y2="345" stroke="rgba(255,255,255,0.14)" stroke-width="2" />';
+      html += '<text x="60" y="28" fill="#7c8ca8" font-size="16">價格走勢</text>';
+      html += '<text x="60" y="272" fill="#7c8ca8" font-size="16">成交量柱</text>';
+
+      let pts = d.prices.map((y, i) => `${100 + i * 100},${y}`).join(" ");
+      html += `<polyline points="${pts}" fill="none" stroke="${d.color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />`;
+      d.prices.forEach((y, i) => {
+        const x = 100 + i * 100;
+        html += `<circle cx="${x}" cy="${y}" r="8" fill="${d.color}" stroke="#0a101d" stroke-width="3" />`;
+        const vh = Math.round(d.vols[i] * 0.8);
+        html += `<rect x="${x - 20}" y="${345 - vh}" width="40" height="${vh}" rx="6" fill="${d.color}" opacity="0.65" />`;
+      });
+      svg.innerHTML = html;
+    }
+    setPV(0, null);
+
+    /* ========= Slide 12: Beef Noodle Supply/Demand ========= */
+    let noodleMode = "supply";
+    function setNoodleMode(mode, btn) {
+      noodleMode = mode;
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateNoodle();
+    }
+    function toggleBottleneck(chip) {
+      chip.classList.toggle("active");
+      if (noodleMode === "demand") {
+        noodleMode = "supply";
+        const tabs = document.querySelectorAll("#noodle-mode-tabs .btn-tab");
+        tabs.forEach(b => b.classList.remove("active"));
+        if (tabs[1]) tabs[1].classList.add("active");
+      }
+      updateNoodle();
+    }
+    function updateNoodle() {
+      const ndVal = document.getElementById("nd-val");
+      const ndBar = document.getElementById("nd-bar");
+      const nsVal = document.getElementById("ns-val");
+      const nsBar = document.getElementById("ns-bar");
+      const verdict = document.getElementById("noodle-verdict");
+
+      if (noodleMode === "demand") {
+        ndVal.textContent = "0 碗";
+        ndBar.style.width = "6%";
+        ndBar.textContent = "";
+        nsVal.textContent = "0 碗";
+        nsBar.style.width = "6%";
+        nsBar.textContent = "";
+        verdict.className = "badge coral";
+        verdict.textContent = "結論：真衰退（沒人吃）";
+        return;
+      }
+
+      const activeCount = document.querySelectorAll("#bottleneck-chips .toggle-chip.active").length;
+      const capacity = 1000 - activeCount * 187.5; // 4 active -> 250 bowls
+      const rounded = Math.round(capacity);
+      const pct = Math.round(rounded / 10);
+
+      ndVal.textContent = "1,000 碗";
+      ndBar.style.width = "100%";
+      ndBar.textContent = "真實需求強勁不變";
+      nsVal.textContent = `${rounded} 碗`;
+      nsBar.style.width = `${Math.max(12, pct)}%`;
+      nsBar.textContent = `${pct}%`;
+      verdict.className = "badge teal";
+      verdict.textContent = activeCount > 0 ? "結論：短空長多（供給受限）" : "產能全開・順暢交貨";
+    }
+
+    /* ========= Slide 14: Nvidia Circular Financing ========= */
+    let cracked = false;
+    function toggleCrack() {
+      cracked = !cracked;
+      const btn = document.getElementById("btn-crack");
+      const top = document.getElementById("loop-top");
+      const bot = document.getElementById("loop-bot");
+      const crackMark = document.getElementById("crack-mark");
+      const topLbl = document.getElementById("loop-top-lbl");
+      const cspBox = document.getElementById("csp-box");
+      const cspSub = document.getElementById("csp-sub");
+      const info = document.getElementById("nv-info");
+
+      if (cracked) {
+        btn.textContent = "恢復正常循環融資";
+        btn.classList.remove("coral");
+        btn.classList.add("teal", "active");
+        top.style.animation = "none";
+        top.setAttribute("stroke", "#f0645b");
+        top.style.opacity = "0.35";
+        bot.style.animation = "none";
+        bot.style.opacity = "0.25";
+        topLbl.style.opacity = "0.2";
+        crackMark.style.display = "block";
+        cspBox.setAttribute("stroke", "#f0645b");
+        cspSub.textContent = "借不到錢・暫緩建廠";
+        info.innerHTML = '<strong style="color:var(--coral);">裂痕引爆恐慌！</strong>無法再無限制口頭承諾與擔保時，新創 CSP 借不到錢、暫緩建資料中心，供應鏈信心隨之崩解。';
+      } else {
+        btn.textContent = "觸發治理改組裂痕";
+        btn.classList.remove("teal", "active");
+        btn.classList.add("coral");
+        top.style.animation = "dashFlow 1.4s linear infinite";
+        top.setAttribute("stroke", "#e6b35a");
+        top.style.opacity = "1";
+        bot.style.animation = "dashFlow 1.4s linear infinite";
+        bot.style.opacity = "1";
+        topLbl.style.opacity = "1";
+        crackMark.style.display = "none";
+        cspBox.setAttribute("stroke", "#3dd2c6");
+        cspSub.textContent = "借錢建置資料中心";
+        info.innerHTML = '<strong style="color:var(--gold);">運作狀態：正常循環</strong><br />輝達透過預付貨款與口頭擔保幫助新創雲端公司取得過橋貸款，交換條件是對方買回輝達晶片，撐起高速擴張。';
+      }
+    }
+    function selectNvNode(node) {
+      const info = document.getElementById("nv-info");
+      if (node === "nv") {
+        info.innerHTML = '<strong style="color:var(--gold);">輝達（Nvidia 銀行）：</strong>過去獲利豐厚，透過預付貨款與擔保扶植下游買家，打造自我強化的需求閉環。';
+      } else {
+        info.innerHTML = '<strong style="color:var(--teal);">新創雲端公司（CSP）：</strong>依賴輝達擔保取得過橋貸款（Bridge Loan），借到錢再回頭採購輝達晶片蓋資料中心。';
+      }
+    }
+
+    /* ========= Slide 15: 4 Brakes ========= */
+    function selectBrake(el) {
+      document.querySelectorAll(".brake-arm").forEach(a => a.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    /* ========= Slide 16: US/CN/NV Poles ========= */
+    const poleInfo = {
+      us: {
+        color: "var(--coral)", bg: "rgba(240,100,91,0.1)", bd: "rgba(240,100,91,0.45)",
+        title: "美國四大雲端・反中派",
+        body: "Amazon、Google、Anthropic 等業者希望走<strong>閉源路線</strong>，築起技術護城河並維持寡占高利潤，對算力外流高度戒備。"
+      },
+      cn: {
+        color: "var(--teal)", bg: "rgba(61,210,198,0.1)", bd: "rgba(61,210,198,0.45)",
+        title: "中國陣營・開源擴張",
+        body: "傾向<strong>開源路線</strong>，類似過去太陽能、電動車以大量生產迅速壓低價格，衝擊美國閉源高毛利護城河。"
+      },
+      nv: {
+        color: "var(--gold)", bg: "rgba(230,179,90,0.1)", bd: "rgba(230,179,90,0.45)",
+        title: "黃仁勳・輝達",
+        body: "為了做全球生意賺大錢，傾向<strong>開源生態</strong>並透過<strong>新加坡等東南亞據點「過水」賣算力</strong>，因此與美國反中派及閉源陣營爆發激烈利益衝突。"
+      }
+    };
+    function selectPole(key) {
+      const p = poleInfo[key];
+      const idxMap = { us: 0, cn: 1, nv: 2 };
+      const tabs = document.querySelectorAll("#pole-tabs .btn-tab");
+      tabs.forEach((b, i) => b.classList.toggle("active", i === idxMap[key]));
+      const card = document.getElementById("pole-card");
+      card.style.background = p.bg;
+      card.style.borderColor = p.bd;
+      card.innerHTML = `<div style="font-size:32px;font-weight:900;color:${p.color};margin-bottom:16px;">${p.title}</div><div style="font-size:23px;line-height:1.7;color:#e5e9f2;">${p.body}</div>`;
+    }
+
+    /* ========= Slide 18: Dinosaur Tail Lead Time ========= */
+    function updateLag() {
+      const day = Number(document.getElementById("sl-lag").value);
+      document.getElementById("lag-day").textContent = day;
+
+      const odmPct = Math.min(100, (day / 20) * 100);
+      const tsmcPct = Math.min(100, (day / 150) * 100);
+
+      document.getElementById("odm-wave").style.width = Math.max(4, odmPct) + "%";
+      document.getElementById("tsmc-wave").style.width = Math.max(4, tsmcPct) + "%";
+
+      const odmStatus = document.getElementById("odm-status");
+      const tsmcStatus = document.getElementById("tsmc-status");
+
+      if (day >= 20) {
+        odmStatus.textContent = "已感應景氣反轉！";
+        odmStatus.className = "badge coral";
+        document.getElementById("odm-wave").style.background = "linear-gradient(90deg,var(--coral),#ff948d)";
+      } else {
+        odmStatus.textContent = `訊號傳導中（${Math.round(odmPct)}%）`;
+        odmStatus.className = "badge gold";
+        document.getElementById("odm-wave").style.background = "linear-gradient(90deg,var(--gold),#f2cc80)";
+      }
+
+      if (day >= 120) {
+        tsmcStatus.textContent = "尾巴終於反應反轉！";
+        tsmcStatus.className = "badge coral";
+        document.getElementById("tsmc-wave").style.background = "linear-gradient(90deg,var(--coral),#ff948d)";
+      } else {
+        tsmcStatus.textContent = "產能仍滿載（客戶不敢抽單）";
+        tsmcStatus.className = "badge teal";
+        document.getElementById("tsmc-wave").style.background = "linear-gradient(90deg,var(--teal),#7be6dd)";
+      }
+    }
+    updateLag();
+
+    /* ========= Slide 19: Roadmap Highlight ========= */
+    function selectRoad(idx) {
+      const cards = Array.from(document.querySelectorAll("#road-cards .panel"));
+      cards.forEach((c, i) => {
+        c.style.borderColor = i === idx ? "var(--gold)" : "var(--border)";
+        c.style.background = i === idx ? "rgba(230,179,90,0.12)" : "linear-gradient(180deg, rgba(23,35,60,0.72), rgba(14,22,39,0.85))";
+      });
+    }
+
+    /* ========= Slide 20: ETF Premium ========= */
+    function updatePrem() {
+      const p = Number(document.getElementById("sl-prem").value);
+      const price = 100 + p;
+      document.getElementById("prem-lbl").textContent = `+${p}%`;
+      document.getElementById("prem-lbl").style.color = p >= 10 ? "var(--coral)" : p >= 4 ? "var(--gold)" : "var(--teal)";
+      document.getElementById("etf-price-lbl").textContent = `${price}（溢價 ${p}%）`;
+      document.getElementById("etf-bar").style.width = `${Math.min(100, 60 + p * 1.6)}%`;
+      document.getElementById("arb-p").textContent = price;
+      document.getElementById("arb-gap").textContent = p + "%";
+      const box = document.getElementById("arb-box");
+      if (p <= 2) {
+        box.style.background = "rgba(61,210,198,0.08)";
+        box.style.borderColor = "rgba(61,210,198,0.4)";
+      } else {
+        box.style.background = "rgba(240,100,91,0.1)";
+        box.style.borderColor = "rgba(240,100,91,0.45)";
+      }
+    }
+
+    /* ========= Slide 22: Oral Exam Timer & Random Quiz ========= */
+    const quizList = [
+      "Q01：通膨與利率「三個重要臨界數字」是什麼？",
+      "Q03：為何證券劃撥存款驟減 5,018 億是警訊？",
+      "Q05：Fed 升息下，台灣央行面臨什麼兩難？",
+      "Q08：用 TP = EPS × PE 解釋營收創高卻大跌。",
+      "Q09：為何景氣循環股要改看 PB 而非 PE？",
+      "Q11：AI 危機屬於「需求歸零」還是「供給受限」？",
+      "Q12：這波是產業泡沫還是金融泡沫？",
+      "Q14：黃仁勳回歸後為何「只要高興兩天」？",
+      "Q17：台積電是電子業「恐龍的尾巴」是什麼意思？",
+      "Q20：為何限空令 2.0 根本下錯藥？"
+    ];
+    let quizIdx = 5;
+    function nextQuiz() {
+      quizIdx = (quizIdx + 1) % quizList.length;
+      document.getElementById("quiz-prompt").textContent = quizList[quizIdx];
+    }
+
+    let timerMax = 45;
+    let timerLeft = 45;
+    let timerInt = null;
+    const RING_LEN = 817;
+
+    function renderTimer() {
+      document.getElementById("timer-num").textContent = timerLeft;
+      const pct = timerLeft / timerMax;
+      const ring = document.getElementById("timer-ring");
+      ring.style.strokeDashoffset = String(RING_LEN * (1 - pct));
+      ring.setAttribute("stroke", timerLeft <= 8 ? "#f0645b" : timerLeft <= 15 ? "#e6b35a" : "#3dd2c6");
+    }
+    function setTimerDur(sec, btn) {
+      stopTimer();
+      timerMax = sec;
+      timerLeft = sec;
+      btn.parentElement.querySelectorAll(".btn-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("timer-state").textContent = "準備開始";
+      renderTimer();
+    }
+    function stopTimer() {
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+      }
+      document.getElementById("timer-toggle").textContent = "開始計時";
+    }
+    function toggleTimer() {
+      if (timerInt) {
+        stopTimer();
+        document.getElementById("timer-state").textContent = "已暫停";
+        return;
+      }
+      if (timerLeft <= 0) timerLeft = timerMax;
+      document.getElementById("timer-state").textContent = "口試答題中…";
+      document.getElementById("timer-toggle").textContent = "暫停";
+      timerInt = setInterval(() => {
+        timerLeft -= 1;
+        renderTimer();
+        if (timerLeft <= 0) {
+          stopTimer();
+          document.getElementById("timer-state").textContent = "時間到！收尾結論";
+        }
+      }, 1000);
+    }
+    function resetTimer() {
+      stopTimer();
+      timerLeft = timerMax;
+      document.getElementById("timer-state").textContent = "準備開始";
+      renderTimer();
+    }
+    renderTimer();
+  </script>
+</body>
+</html>
