@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拋補與未拋補利率平價公式</title>
+<style>
+  :root { --page:#f4f6f8; --card:#fff; --ink:#2c3e50; --muted:#555; --tag:#c0392b; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page:#14181c; --card:#20262d; --ink:#e8edf2; --muted:#b8c0c8; --tag:#ff8a80; color-scheme: dark; }
+  }
+  body { font-family:"Microsoft JhengHei","PingFang TC",sans-serif; background:var(--page); color:var(--ink); display:flex; justify-content:center; padding:24px 12px; margin:0; }
+  .container { background:var(--card); border-radius:12px; padding:24px 20px; max-width:600px; width:100%; }
+  h2 { border-left:5px solid #e74c3c; padding-left:12px; margin:24px 0 16px; font-size:19px; }
+  .formula-box { background:#1e3a2f; color:#fff; padding:24px 8px; border-radius:8px; font-family:"Cambria Math","Times New Roman",serif; font-size:clamp(18px,5.5vw,26px); display:flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; overflow-x:auto; }
+  .fraction { display:inline-flex; flex-direction:column; align-items:center; }
+  .numerator { border-bottom:2px solid #fff; padding:0 8px 3px; }
+  .denominator { padding:3px 8px 0; }
+  .highlight { border:2px solid #ff8a80; border-radius:50%; padding:2px 10px; display:inline-block; margin-bottom:2px; }
+  .note { font-size:14px; color:var(--muted); line-height:1.6; }
+  .tag { color:var(--tag); font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>拋補利率平價（Covered Interest Rate Parity）</h2>
+  <div class="formula-box">
+    <span><i>i</i><sub>d</sub> = (1 + <i>i</i><sub>f</sub>)</span>
+    <span class="fraction">
+      <span class="numerator"><span class="highlight"><i>F</i></span></span>
+      <span class="denominator"><i>E</i><sub>0</sub></span>
+    </span>
+    <span>&minus; 1</span>
+  </div>
+  <p class="note">紅圈標記 <span class="tag">F</span>：遠期匯率<br>E<sub>0</sub>：目前即期匯率</p>
+
+  <h2>未拋補利率平價（Uncovered Interest Rate Parity）</h2>
+  <div class="formula-box">
+    <span><i>i</i><sub>d</sub> = (1 + <i>i</i><sub>f</sub>)</span>
+    <span class="fraction">
+      <span class="numerator"><span class="highlight"><i>E</i><sup>e</sup><sub>1</sub></span></span>
+      <span class="denominator"><i>E</i><sub>0</sub></span>
+    </span>
+    <span>&minus; 1</span>
+  </div>
+  <p class="note">紅圈標記 <span class="tag">E<sup>e</sup><sub>1</sub></span>：未來預期即期匯率<br>E<sub>0</sub>：目前即期匯率</p>
+
+  <p class="note">匯率採直接報價（1 單位外幣 = 多少本幣）；i<sub>d</sub> 為本國利率，i<sub>f</sub> 為外國利率。</p>
+</div>
+</body>
+</html>
